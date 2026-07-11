@@ -1,0 +1,27 @@
+{
+  "Arrays": [
+    "Two Pointers"
+  ],
+  "DP": [
+    "1D"
+  ],
+  "Graphs": [
+    "BFS",
+    "DFS"
+  ],
+  "Strings": [],
+  "Trees": [
+    "Traversals"
+  ],
+  "Z CP - Basic Counting": [
+    "Permutations Combinations",
+    "Stars and Bars"
+  ],
+  "Z CP - Bit Manipulation": [
+    "Bit Manipulation",
+    "The XOR Trick"
+  ],
+  "Z CP - Modular Arithmetic ": [
+    "Binary Exponentiation"
+  ]
+}

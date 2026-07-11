@@ -1,0 +1,13 @@
+{
+  "name": "dsa-notes",
+  "version": "1.0.0",
+  "description": "Personal DSA notes site with auto-updating sidebar",
+  "main": "watcher.js",
+  "scripts": {
+    "watch": "node watcher.js",
+    "update": "node build-notes.js && netlify deploy --prod"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0"
+  }
+}
