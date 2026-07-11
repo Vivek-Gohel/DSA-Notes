@@ -9,19 +9,22 @@
     "BFS",
     "DFS"
   ],
+  "Maths": [
+    "Digit Extraction & Manipulation",
+    "Divisors & Prime Number",
+    "GCD"
+  ],
+  "Recursion": [
+    "Problems"
+  ],
+  "STL | Patterns | Sorting | Complexity": [
+    "C++ STL",
+    "Patterns & Important Stuff",
+    "Sorting Algorithms",
+    "Time Complexity"
+  ],
   "Strings": [],
   "Trees": [
     "Traversals"
-  ],
-  "Z CP - Basic Counting": [
-    "Permutations Combinations",
-    "Stars and Bars"
-  ],
-  "Z CP - Bit Manipulation": [
-    "Bit Manipulation",
-    "The XOR Trick"
-  ],
-  "Z CP - Modular Arithmetic ": [
-    "Binary Exponentiation"
   ]
 }
