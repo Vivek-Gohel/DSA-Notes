@@ -2,6 +2,8 @@
   "Arrays": [
     "Two Pointers"
   ],
+  "Binary Search": [],
+  "Bit Manipulation": [],
   "DP": [
     "1D"
   ],
@@ -9,14 +11,17 @@
     "BFS",
     "DFS"
   ],
+  "Greedy Algorithms": [],
+  "Heaps": [],
   "Maths": [
     "Digit Extraction & Manipulation",
     "Divisors & Prime Number",
     "GCD"
   ],
   "Recursion": [
-    "Problems"
+    "Basic Problems"
   ],
+  "Stack and Queues": [],
   "STL | Patterns | Sorting | Complexity": [
     "C++ STL",
     "Patterns & Important Stuff",
@@ -26,5 +31,6 @@
   "Strings": [],
   "Trees": [
     "Traversals"
-  ]
+  ],
+  "Tries": []
 }
