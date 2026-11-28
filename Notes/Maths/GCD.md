@@ -4,10 +4,6 @@
 # Find GCD 
 > Bruteforce: We iterate through all numbers from 1 to the minimum of the two input numbers, checking if each number is a common factor of both input numbers. If a number is a common factor, we update our gcd variable to that number. gcd will hold the greatest common divisor of the two input numbers at the end
 
-## Dry Run:- 
-
-![alt text](images/image.png)
-
 ```cpp
 int bruteForceApproachFindGCD(int n1, int n2)
 {
