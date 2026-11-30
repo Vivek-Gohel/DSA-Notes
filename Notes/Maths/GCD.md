@@ -1,7 +1,7 @@
 # GCD (Greatest Common Divisor)
-> Largest divisor of two numbers
 
-# Find GCD 
+# Find GCD of two numbers
+    
 > Bruteforce: We iterate through all numbers from 1 to the minimum of the two input numbers, checking if each number is a common factor of both input numbers. If a number is a common factor, we update our gcd variable to that number. gcd will hold the greatest common divisor of the two input numbers at the end
 
 ```cpp

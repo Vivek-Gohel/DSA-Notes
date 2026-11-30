@@ -22,7 +22,8 @@
   "Maths": [
     "Digit Extraction & Manipulation",
     "Divisors & Prime Number",
-    "GCD"
+    "GCD",
+    "LCM"
   ],
   "Recursion": [
     "Basic Problems"
