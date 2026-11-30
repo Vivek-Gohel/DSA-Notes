@@ -9,6 +9,8 @@ __Algorithm__ We will compare the current element with the last unique element. 
 
 __Dry Run__
 ![Slow and fast pointer trace on nums = [1, 1, 2, 2, 3]](two-pointers-dryrun.png)
+![Slow and fast pointer trace on nums = [1, 1, 2, 2, 3]](two-pointers-dryrun.png)
+![Slow and fast pointer trace on nums = [1, 1, 2, 2, 3]](two-pointers-dryrun.png)
 
 ```cpp
 int removeDuplicates(vector<int>& nums) 
