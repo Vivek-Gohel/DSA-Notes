@@ -1134,3 +1134,19 @@ button {
     text-align: left;
   }
 }
+/* Fix: turn off ligatures (shows != instead of ≠) and match code background */
+pre,
+code,
+.hljs {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+}
+
+.code-drawer code,
+.code-drawer code.hljs,
+.code-block-wrap code,
+.code-block-wrap code.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+  color: #e2e8f2 !important;
+}

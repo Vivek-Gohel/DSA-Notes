@@ -234,7 +234,7 @@ const DSAParser = (() => {
         const pills = buildComplexityPills(complexityMatch[1]);
         const extraNote = complexityMatch[2] ? complexityMatch[2].trim() : "";
         if (pills) {
-          if (inProblemCard && currentCardId) {
+          if (inProblemCard && currentCardId && !cardComplexity[currentCardId]) {
             cardComplexity[currentCardId] = pills;
           } else {
             html += `<div class="badge-row" style="margin:10px 0">${pills}</div>`;

@@ -47,8 +47,8 @@ const MarkdownLoader = (() => {
     noteView.querySelectorAll(".note-body img").forEach((img) => {
       const rawSrc = img.getAttribute("src") || "";
       if (rawSrc && !/^(https?:|data:|\/|Notes\/)/i.test(rawSrc)) {
-        if (/^(\.\.\/)?images\//i.test(rawSrc)) {
-          img.src = rawSrc.replace(/^\.\.\//, "");
+        if (/^(?:\.\.\/)*images\//i.test(rawSrc)) {
+          img.src = rawSrc.replace(/^(?:\.\.\/)+/, "");
         } else {
           img.src = `Notes/${encodeURIComponent(topic)}/${rawSrc.replace(/^\.\//, "")}`;
         }
