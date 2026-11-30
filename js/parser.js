@@ -1,20 +1,15 @@
 /**
  * parser.js
  * ---------------------------------------------------
- * Turns raw Markdown (written in the fixed DSA note format)
- * into the site's custom documentation HTML:
- *
- * # PATTERN NAME          -> Large pattern header
- * ## [Title](url)         -> Problem card (platform badge + open button)
- * __Pattern__             -> Neutral structure card
- * __Observation__         -> Blue info card
- * __Algorithm__           -> Green info card
- * __Mistakes__            -> Red warning card
- * __Time:O(N) & Space:O(1)__ -> Complexity badges
- * ```lang ... ```         -> Highlighted code block with copy button
- *
- * Anything that doesn't match a known block is passed through
- * to marked.js for standard Markdown rendering.
+ * Turns raw Markdown into the site's Hybrid UI:
+ * # PATTERN NAME           -> Pattern header + subtitle
+ * ## [Title](url)          -> Problem card + header pills
+ * __Observation__          -> Blue left-accent callout
+ * __Algorithm__            -> Green left-accent callout
+ * __Mistakes__             -> Red left-accent callout
+ * __Pattern__ / __Dry Run__ -> Violet left-accent callout
+ * __Time:... & Space:...__ -> Lifted into problem header pills
+ * ```lang ... ```          -> Collapsible code drawer
  * ---------------------------------------------------
  */
 
@@ -36,7 +31,7 @@ const DSAParser = (() => {
   }
 
   function escapeHtml(str) {
-    return str
+    return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -51,7 +46,6 @@ const DSAParser = (() => {
       .replace(/\s+/g, "-");
   }
 
-  // Render a chunk of "plain" markdown (paragraphs/lists/etc.) via marked.js
   function renderInline(mdText) {
     if (!mdText.trim()) return "";
     if (typeof marked !== "undefined") {
@@ -62,6 +56,7 @@ const DSAParser = (() => {
 
   function renderCodeBlock(lang, code) {
     const id = "code-" + Math.random().toString(36).slice(2, 9);
+    const displayLang = lang ? `${lang.toUpperCase()} Solution` : "Code Solution";
     let highlighted;
     try {
       if (typeof hljs !== "undefined" && lang && hljs.getLanguage(lang)) {
@@ -76,74 +71,55 @@ const DSAParser = (() => {
     }
 
     return `
-      <div class="code-block-wrap">
-        <span class="code-lang-tag">${escapeHtml(lang || "text")}</span>
-        <button class="copy-btn" data-copy-target="${id}" title="Copy code" aria-label="Copy code">
-          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </button>
+      <details class="code-drawer" open>
+        <summary>
+          <span class="code-drawer-left">
+            <span class="drawer-chevron">▶</span>
+            <span class="code-lang-tag">${escapeHtml(displayLang)}</span>
+          </span>
+          <button class="copy-btn" type="button" data-copy-target="${id}" title="Copy code">Copy</button>
+        </summary>
         <pre><code id="${id}" class="hljs language-${escapeHtml(lang || "")}">${highlighted}</code></pre>
-      </div>`;
+      </details>`;
   }
 
-  function renderComplexity(text) {
-    // e.g. "Time:O(N) & Space:O(1)"
+  function buildComplexityPills(text) {
     const timeMatch = text.match(/Time\s*:\s*([^&]+)/i);
     const spaceMatch = text.match(/Space\s*:\s*(.+)/i);
     const time = timeMatch ? timeMatch[1].trim() : null;
     const space = spaceMatch ? spaceMatch[1].trim() : null;
 
-    if (!time && !space) return null;
+    if (!time && !space) return "";
 
-    let row = `<div class="complexity-row">`;
+    let pills = "";
     if (time) {
-      row += `<div class="complexity-badge"><span class="cb-label">Time</span><span class="cb-value">${escapeHtml(time)}</span></div>`;
+      pills += `<span class="complexity-pill"><span>Time</span>${escapeHtml(time)}</span>`;
     }
     if (space) {
-      row += `<div class="complexity-badge"><span class="cb-label">Space</span><span class="cb-value">${escapeHtml(space)}</span></div>`;
+      pills += `<span class="complexity-pill"><span>Space</span>${escapeHtml(space)}</span>`;
     }
-    row += `</div>`;
+    return pills;
+  }
 
-    const icon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
+  function renderCallout(kind, label, bodyMd) {
     return `
-      <div class="info-card info-complexity">
-        <div class="info-card-label">${icon}Complexity</div>
-        <div class="info-card-body">${row}</div>
+      <div class="callout callout-${kind}">
+        <div class="callout-label">${escapeHtml(label)}</div>
+        <div class="callout-body">${renderInline(bodyMd)}</div>
       </div>`;
   }
 
-  function renderInfoCard(kind, label, bodyMd) {
-    const icons = {
-      observation: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
-      algorithm: '<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',
-      mistakes: '<svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
-      pattern: '<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    };
-    return `
-      <div class="info-card info-${kind}">
-        <div class="info-card-label">${icons[kind] || ""}${escapeHtml(label)}</div>
-        <div class="info-card-body">${renderInline(bodyMd)}</div>
-      </div>`;
-  }
-
-  /**
-   * Split raw markdown into top-level blocks by scanning lines.
-   * Recognized block starts:
-   * # Heading          -> pattern header (h1) or plain heading fallback
-   * ## [Title](url)    -> problem card start
-   * ## Heading         -> plain sub-heading (e.g. "# Extra Problems" -> "## [Problem]")
-   * __Label__          -> pattern/observation/algorithm/mistakes/complexity
-   * ```lang / ```       -> code fence
-   * ---                -> divider (ignored, just a separator)
-   * anything else       -> accumulated into a "plain" paragraph buffer
-   */
   function parse(markdown) {
     const lines = markdown.replace(/\r\n/g, "\n").split("\n");
     let html = "";
-    let toc = []; // {id, text, level}
+    const toc = [];
     let i = 0;
 
     let plainBuffer = [];
     let inProblemCard = false;
+    let cardCounter = 0;
+    let currentCardId = null;
+    const cardComplexity = {};
 
     function flushPlain() {
       if (plainBuffer.length) {
@@ -154,8 +130,9 @@ const DSAParser = (() => {
 
     function closeProblemCard() {
       if (inProblemCard) {
-        html += `</div>`; // close problem-card
+        html += `</div>`;
         inProblemCard = false;
+        currentCardId = null;
       }
     }
 
@@ -173,7 +150,7 @@ const DSAParser = (() => {
           codeLines.push(lines[i]);
           i++;
         }
-        i++; // skip closing fence
+        i++;
         html += renderCodeBlock(lang, codeLines.join("\n"));
         continue;
       }
@@ -183,15 +160,12 @@ const DSAParser = (() => {
       if (h1Match) {
         flushPlain();
         closeProblemCard();
-        const text = h1Match[1].trim();
+        const text = h1Match[1].trim().replace(/:-$/, "");
         const id = slugify(text);
         toc.push({ id, text, level: 1 });
 
-        // A pattern header is always followed by a "> subtitle" blockquote line
-        // describing the pattern. Consume it here so it renders as a subtitle.
         i++;
         let subtitle = "";
-        // allow a single blank line between the header and the blockquote, just in case
         let peek = i;
         if (peek < lines.length && lines[peek].trim() === "") peek++;
         const quoteMatch = peek < lines.length ? lines[peek].match(/^>\s?(.+)$/) : null;
@@ -200,12 +174,11 @@ const DSAParser = (() => {
           i = peek + 1;
         }
 
+        const eyebrow = /extra/i.test(text) ? "Practice" : "Pattern";
         html += `<div class="pattern-header" id="${id}">
-          <span class="pattern-tag">Pattern</span>
-          <div class="pattern-header-text">
-            <h2>${escapeHtml(text)}</h2>
-            ${subtitle ? `<p class="pattern-subtitle">${escapeHtml(subtitle)}</p>` : ""}
-          </div>
+          <div class="pattern-eyebrow">${eyebrow}</div>
+          <h2>${escapeHtml(text)}</h2>
+          ${subtitle ? `<p class="pattern-subtitle">${escapeHtml(subtitle)}</p>` : ""}
         </div>`;
         continue;
       }
@@ -219,13 +192,17 @@ const DSAParser = (() => {
         const url = problemMatch[2].trim();
         const platform = detectPlatform(url);
         const id = slugify(title);
+        currentCardId = "card-" + (++cardCounter);
         toc.push({ id, text: title, level: 2 });
 
         html += `<div class="problem-card" id="${id}">
           <div class="problem-card-head">
-            <div class="problem-title-row">
+            <div class="problem-title-group">
               <h3 class="problem-title">${escapeHtml(title)}</h3>
-              <span class="platform-badge ${platform.class}">${escapeHtml(platform.name)}</span>
+              <div class="badge-row">
+                <span class="platform-badge ${platform.class}">${escapeHtml(platform.name)}</span>
+                <!--COMPLEXITY_${currentCardId}-->
+              </div>
             </div>
             <a class="open-problem-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
               Open Problem
@@ -237,7 +214,7 @@ const DSAParser = (() => {
         continue;
       }
 
-      // H2 plain heading (no link): ## Something
+      // H2 plain heading: ## Something
       const h2PlainMatch = line.match(/^##\s+(.+?)\s*$/);
       if (h2PlainMatch) {
         flushPlain();
@@ -250,22 +227,32 @@ const DSAParser = (() => {
         continue;
       }
 
-      // Complexity line: __Time:O(N) & Space:O(1)__
-      const complexityMatch = line.match(/^__\s*(Time\s*:.*Space\s*:.*?)\s*__\s*$/i);
+      // Complexity line: __Time:O(N) & Space:O(1)__ (also allows trailing notes)
+      const complexityMatch = line.match(/^__\s*(Time\s*:.*?Space\s*:.*?)\s*__(.*)$/i);
       if (complexityMatch) {
         flushPlain();
-        const badge = renderComplexity(complexityMatch[1]);
-        if (badge) html += badge;
+        const pills = buildComplexityPills(complexityMatch[1]);
+        const extraNote = complexityMatch[2] ? complexityMatch[2].trim() : "";
+        if (pills) {
+          if (inProblemCard && currentCardId) {
+            cardComplexity[currentCardId] = pills;
+          } else {
+            html += `<div class="badge-row" style="margin:10px 0">${pills}</div>`;
+          }
+        }
+        if (extraNote) {
+          html += `<p style="font-size:13px;color:var(--text-dim);margin:6px 0">${escapeHtml(extraNote)}</p>`;
+        }
         i++;
         continue;
       }
 
-      // Labeled section: __Observation__ text... / __Algorithm__ text... / __Mistakes__ text... / __Pattern__ text...
-      const labelMatch = line.match(/^__\s*(Observation|Algorithm|Mistakes|Pattern)\s*__\s*(.*)$/i);
+      // Labeled section: __Observation__, __Algorithm__, __Mistakes__, __Pattern__, __Dry Run__
+      const labelMatch = line.match(/^__\s*(Observation|Algorithm|Mistakes|Pattern|Dry\s*Run)\s*__\s*(.*)$/i);
       if (labelMatch) {
         flushPlain();
-        const label = labelMatch[1];
-        const kind = label.toLowerCase();
+        const label = labelMatch[1].trim();
+        const kind = label.toLowerCase().replace(/\s+/g, "");
         const bodyLines = [labelMatch[2]];
         i++;
         while (i < lines.length) {
@@ -273,7 +260,7 @@ const DSAParser = (() => {
           if (
             /^#{1,2}\s+/.test(l) ||
             /^```/.test(l) ||
-            /^__\s*(Observation|Algorithm|Mistakes|Pattern|Time\s*:)/i.test(l) ||
+            /^__\s*(Observation|Algorithm|Mistakes|Pattern|Dry\s*Run|Time\s*:)/i.test(l) ||
             /^---\s*$/.test(l) ||
             /^>\s?/.test(l)
           ) {
@@ -282,7 +269,7 @@ const DSAParser = (() => {
           bodyLines.push(l);
           i++;
         }
-        html += renderInfoCard(kind, label, bodyLines.join("\n"));
+        html += renderCallout(kind, label, bodyLines.join("\n"));
         continue;
       }
 
@@ -293,13 +280,16 @@ const DSAParser = (() => {
         continue;
       }
 
-      // Default: accumulate into plain buffer
+      // Plain markdown text
       plainBuffer.push(line);
       i++;
     }
 
     flushPlain();
     closeProblemCard();
+
+    // Inject lifted Time/Space pills into each problem card's header
+    html = html.replace(/<!--COMPLEXITY_(card-\d+)-->/g, (_, cid) => cardComplexity[cid] || "");
 
     return { html, toc };
   }
