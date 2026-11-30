@@ -446,7 +446,7 @@ button {
 }
 
 .note-view {
-  max-width: 840px;
+  max-width: 1180px;
   margin: 0 auto;
   animation: fadeIn 180ms ease;
 }
@@ -1051,7 +1051,7 @@ button {
 /* ---------------- Prev / Next ---------------- */
 .prev-next-nav {
   margin: 0 auto;
-  max-width: 840px;
+  max-width: 1180px;
   padding: 0 28px 50px;
   display: flex;
   gap: 14px;
