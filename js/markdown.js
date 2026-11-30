@@ -43,6 +43,39 @@ const MarkdownLoader = (() => {
       <div class="note-body">${html}</div>
     `;
 
+    // Resolve relative dry-run image paths against Notes/<Topic>/ and add captions
+    noteView.querySelectorAll(".note-body img").forEach((img) => {
+      const rawSrc = img.getAttribute("src") || "";
+      if (rawSrc && !/^(https?:|data:|\/|Notes\/)/i.test(rawSrc)) {
+        if (/^(\.\.\/)?images\//i.test(rawSrc)) {
+          img.src = rawSrc.replace(/^\.\.\//, "");
+        } else {
+          img.src = `Notes/${encodeURIComponent(topic)}/${rawSrc.replace(/^\.\//, "")}`;
+        }
+      }
+
+      img.classList.add("dryrun-img");
+      img.loading = "lazy";
+
+      const figure = document.createElement("figure");
+      figure.className = "dryrun-figure";
+      const parentP = img.parentElement;
+
+      if (parentP && parentP.tagName === "P" && parentP.childNodes.length === 1) {
+        parentP.replaceWith(figure);
+      } else {
+        img.replaceWith(figure);
+      }
+      figure.appendChild(img);
+
+      if (img.alt && img.alt.trim()) {
+        const cap = document.createElement("figcaption");
+        cap.className = "dryrun-caption";
+        cap.textContent = img.alt.trim();
+        figure.appendChild(cap);
+      }
+    });
+
     // Highlight any remaining fenced code that marked.js rendered directly
     // (defensive — DSAParser handles the documented format's code fences itself)
     if (typeof hljs !== "undefined") {

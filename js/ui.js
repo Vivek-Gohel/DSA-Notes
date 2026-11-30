@@ -62,20 +62,48 @@ const UI = (() => {
     noteView.addEventListener("click", (e) => {
       const btn = e.target.closest(".copy-btn");
       if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+
       const targetId = btn.dataset.copyTarget;
       const codeEl = document.getElementById(targetId);
       if (!codeEl) return;
 
-      const text = codeEl.textContent;
       navigator.clipboard
-        .writeText(text)
+        .writeText(codeEl.textContent)
         .then(() => {
           btn.classList.add("copied");
-          setTimeout(() => btn.classList.remove("copied"), 1500);
+          btn.textContent = "Copied!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = "Copy";
+          }, 1400);
         })
-        .catch(() => {
-          // Clipboard API unavailable — fail silently, button just won't confirm
-        });
+        .catch(() => { });
+    });
+  }
+
+  // ---------- Image Lightbox (click any dry-run image to zoom full-screen) ----------
+  function initImageLightbox() {
+    const overlay = document.createElement("div");
+    overlay.className = "img-lightbox hidden";
+    overlay.innerHTML = `<img alt="Zoomed diagram" /><div class="img-lightbox-caption"></div>`;
+    document.body.appendChild(overlay);
+
+    const zoomImg = overlay.querySelector("img");
+    const zoomCap = overlay.querySelector(".img-lightbox-caption");
+
+    noteView.addEventListener("click", (e) => {
+      const img = e.target.closest(".dryrun-img");
+      if (!img) return;
+      zoomImg.src = img.src;
+      zoomCap.textContent = img.alt || "";
+      overlay.classList.remove("hidden");
+    });
+
+    overlay.addEventListener("click", () => overlay.classList.add("hidden"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") overlay.classList.add("hidden");
     });
   }
 
@@ -163,6 +191,7 @@ const UI = (() => {
     initTheme();
     initSidebarToggle();
     initCopyButtons();
+    initImageLightbox();
   }
 
   return { init, buildTOC, updatePrevNext };
