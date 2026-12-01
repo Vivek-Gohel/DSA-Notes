@@ -27,7 +27,7 @@ int removeDuplicates(vector<int>& nums)
 ```
 __Time:O(N) & Space:O(1)__ 
 
-__Mistakes__ Forgot that the array must be sorted or started `fast` from `0` instead of `1` 
+__Mistakes__ Started `fast` from `0` instead of `1` 
 
 ---
 
