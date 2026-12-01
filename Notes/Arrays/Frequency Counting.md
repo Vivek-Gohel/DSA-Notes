@@ -1,7 +1,5 @@
-# SAME DIRECTION
-> Two pointers start at the same position and move in the same direction
-
-## [Highest Frequency Element - Given an array of integers, return the value that occurs the maximum number of times. If multiple values occur for the same number of times, return the smallest among them]()
+# Highest Frequency Element
+> Given an array of integers, return the value that occurs the maximum number of times. If multiple values occur for the same number of times, return the smallest among them.
 
 __Algorithm 1__ For each element in the array, count how many times it appears by comparing it with every other element. Keep track of the element with the highest frequency, and if multiple elements have the same frequency, choose the smallest one. Finally, return the element with the highest frequency.
 
@@ -35,9 +33,9 @@ int solve(int *arr, int n)
     return ans;
 }
 ```
-__Time:O(N) & Space:O(1)__ 
+__Time:O(N^2) & Space:O(1)__ 
 
-__Mistakes__ Started `fast` from `0` instead of `1` 
+__Mistakes__ Started `j` from `0` instead of `i` still it 
 
 ---
 
