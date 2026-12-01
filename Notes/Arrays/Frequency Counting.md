@@ -35,65 +35,40 @@ int solve(int *arr, int n)
 ```
 __Time:O(N^2) & Space:O(1)__ 
 
-__Mistakes__ Started `j` from `0` instead of `i` still it 
-
 ---
 
-# OPPOSITE ENDS
-> Two pointers start from opposite ends and move toward the center, narrowing the search space
+__Algorithm 2__ First, sort the array so that all duplicate elements come together. Traverse the sorted array using two pointers to count the frequency of each group of equal elements. Update the answer whenever a higher frequency is found, and if frequencies are equal, choose the smaller element. Finally, return the element with the highest frequency.
 
-## [Two Sum](https://leetcode.com/problems/two-sum/description/)
-
-__Algorithm__ Store each array element along with its original index, then sort the elements based on their values. Use two pointers at the beginning and end of the sorted array to find a pair whose sum equals the target. If the sum is smaller, move the left pointer forward; if larger, move the right pointer backward. When the target sum is found, return the original indices of both elements.
+__Dry Run__
+![](countFreq2.png)
 
 ```cpp
-vector<int> twoSum(vector<int>& nums, int target)
-{
-    int n = nums.size();
-    
-    vector<pair<int, int>> numsWithIndex;
-    for (int i = 0; i < n; i++)
-    {
-        numsWithIndex.push_back({nums[i], i});
+int solve(vector<int>& arr) {
+    int n = arr.size();
+
+    sort(arr.begin(), arr.end());
+
+    int maxFreq = 0;
+    int ans = arr[0];
+    int left = 0;
+
+    while (left < n) {
+        int right = left;
+        while (right < n && arr[right] == arr[left]) {
+            right++;
+        }
+
+        int currentFreq = right - left;
+        if (currentFreq > maxFreq || (currentFreq == maxFreq && arr[left] < ans)) {
+            maxFreq = currentFreq;
+            ans = arr[left];
+        }
+
+        left = right;
     }
-    
-    sort(numsWithIndex.begin(), numsWithIndex.end());
-    
-    int left = 0, right = n - 1;
-    
-    while (left < right) 
-    {
-        int sum = numsWithIndex[left].first + numsWithIndex[right].first;
-        
-        if (sum == target) 
-	        return {numsWithIndex[left].second, numsWithIndex[right].second}; // Returns original indices
-        else if (sum < target) 
-            left++;
-        else 
-           right--;
-    }
-    
-    return {-1, -1};  // No pair found  
+
+    return ans;
 }
 ```
-__Time:O(N Log N) & Space:O(N)__ 
+__Time:O(N Log N) & Space:O(1)__ 
 
-__Mistakes__ Forgot to preserve the original indices before sorting or used `left <= right` instead of `left < right`
-
----
-
-# Extra Problems:-  
-
-## [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
-
-__Pattern__ SAME DIRECTION 
-__Algorithm__ Condition changes from "unique" to `nums[i] != val`
-
----
-
-## [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
-
-__Pattern__ SAME DIRECTION 
-__Algorithm__ Condition changes from "unique" to `nums[i] != val`
-
----
