@@ -29,6 +29,34 @@ __Time:O(N) & Space:O(1)__
 
 __Mistakes__ Started `fast` from `0` instead of `1` 
 
+## [Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/highest-occurring-element-in-an-array)
+
+__Algorithm__ First, sort the array so that all duplicate elements come together. Traverse the sorted array using two pointers to count the frequency of each group of equal elements. Update the answer whenever a higher frequency is found, and if frequencies are equal, choose the smaller element. Finally, return the element with the highest frequency.
+
+__Dry Run__
+![](countFreq2.png)
+
+
+```cpp
+int removeDuplicates(vector<int>& nums) 
+{
+    int slow = 0;
+
+    for (int fast = 1; fast < nums.size(); fast++) 
+    {
+        if (nums[fast] != nums[slow]) {
+            slow++;
+            nums[slow] = nums[fast];       
+        }
+    }
+
+    return slow + 1;
+}
+```
+__Time:O(N) & Space:O(1)__ 
+
+__Mistakes__ Started `fast` from `0` instead of `1` 
+
 ---
 
 # OPPOSITE ENDS

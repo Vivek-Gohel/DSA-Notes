@@ -37,7 +37,7 @@ __Time:O(N^2) & Space:O(1)__
 
 ---
 
-__Algorithm 2__ First, sort the array so that all duplicate elements come together. Traverse the sorted array using two pointers to count the frequency of each group of equal elements. Update the answer whenever a higher frequency is found, and if frequencies are equal, choose the smaller element. Finally, return the element with the highest frequency.
+__Algorithm__ First, sort the array so that all duplicate elements come together. Traverse the sorted array using two pointers to count the frequency of each group of equal elements. Update the answer whenever a higher frequency is found, and if frequencies are equal, choose the smaller element. Finally, return the element with the highest frequency.
 
 __Dry Run__
 ![](countFreq2.png)
