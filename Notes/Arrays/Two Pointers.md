@@ -28,9 +28,7 @@ __Time:O(N) & Space:O(1)__
 
 __Mistakes__ Started `fast` from `0` instead of `1` 
 
-## Group Processing 
-
-### [Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/highest-occurring-element-in-an-array)
+## [Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/highest-occurring-element-in-an-array)
 
 __Algorithm__ First, sort the array so that all duplicate elements come together. Traverse the sorted array using two pointers to count the frequency of each group of equal elements. Update the answer whenever a higher frequency is found, and if frequencies are equal, choose the smaller element. Finally, return the element with the highest frequency.
 
