@@ -8,7 +8,6 @@ __Algorithm__ Use two pointers where the slow pointer tracks the position of the
 __Dry Run__
 ![](two-pointers-dryrun.png)
 
-
 ```cpp
 int removeDuplicates(vector<int>& nums) 
 {
@@ -113,16 +112,14 @@ __Mistakes__ Forgot to preserve the original indices before sorting or used `lef
 
 # Extra Problems:-  
 
-## [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
+## [Second Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/second-highest-occurring-element)
 
 __Pattern__ SAME DIRECTION 
-__Algorithm__ Condition changes from "unique" to `nums[i] != val`
 
 ---
 
 ## [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 
 __Pattern__ SAME DIRECTION 
-__Algorithm__ Condition changes from "unique" to `nums[i] != val`
 
 ---
