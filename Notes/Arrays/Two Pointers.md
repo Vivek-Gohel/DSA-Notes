@@ -36,26 +36,35 @@ __Algorithm__ First, sort the array so that all duplicate elements come together
 __Dry Run__
 ![](countFreq2.png)
 
-
 ```cpp
-int removeDuplicates(vector<int>& nums) 
-{
-    int slow = 0;
+int solve(vector<int>& arr) {
+    int n = arr.size();
 
-    for (int fast = 1; fast < nums.size(); fast++) 
-    {
-        if (nums[fast] != nums[slow]) {
-            slow++;
-            nums[slow] = nums[fast];       
+    sort(arr.begin(), arr.end());
+
+    int maxFreq = 0;
+    int ans = arr[0];
+    int left = 0;
+
+    while (left < n) {
+        int right = left;
+        while (right < n && arr[right] == arr[left]) {
+            right++;
         }
+
+        int currentFreq = right - left;
+        if (currentFreq > maxFreq || (currentFreq == maxFreq && arr[left] < ans)) {
+            maxFreq = currentFreq;
+            ans = arr[left];
+        }
+
+        left = right;
     }
 
-    return slow + 1;
+    return ans;
 }
 ```
-__Time:O(N) & Space:O(1)__ 
-
-__Mistakes__ Started `fast` from `0` instead of `1` 
+__Time:O(N Log N) & Space:O(1)__ 
 
 ---
 
