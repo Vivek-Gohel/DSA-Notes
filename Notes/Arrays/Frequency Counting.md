@@ -72,3 +72,118 @@ int solve(vector<int>& arr) {
 ```
 __Time:O(N Log N) & Space:O(1)__ 
 
+---
+
+# Second Highest Frequency Element
+> Given an array of integers, find the element with the second highest frequency. If two elements share the same highest frequency, the one with the smaller value is treated as the highest, apply the same rule for the second highest. If no valid second highest frequency exists, return -1.
+
+__Algorithm 1__ For each element, count its total occurrences by comparing it with every other element in the array. Maintain the elements with the highest and second-highest frequencies, updating them whenever a higher frequency or a smaller element with the same frequency is found. Finally, return the element with the second-highest frequency.
+
+__Dry Run__
+![](countFreq3.png)
+
+```cpp
+int solve(vector<int>& arr) 
+{
+    int firstHighestFrequency = 0;
+    int secondHighestFrequency = 0;
+    int firstHighestElement = -1;
+    int secondHighestElement = -1;
+
+    for (int i = 0; i < arr.size(); i++)
+    {
+        int currentFrequency = 0;
+
+        for (int j = 0; j < arr.size(); j++)
+        {
+            if (arr[j] == arr[i])
+                currentFrequency++;
+        }
+
+        int currentElement = arr[i];
+
+        if(currentFrequency > firstHighestFrequency)
+        {
+            secondHighestFrequency = firstHighestFrequency;
+            secondHighestElement = firstHighestElement;
+            firstHighestFrequency = currentFrequency;
+            firstHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == firstHighestFrequency && currentElement < firstHighestElement)
+            firstHighestElement = currentElement;
+
+        if(currentFrequency < firstHighestFrequency && currentFrequency > secondHighestFrequency)
+        {
+            secondHighestFrequency = currentFrequency;
+            secondHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == secondHighestFrequency && currentElement < secondHighestElement)
+            secondHighestElement = currentElement;
+    }
+    return secondHighestElement;
+}
+
+```
+__Time:O(N^2) & Space:O(1)__ 
+
+---
+
+__Algorithm 2__ First, sort the array so that duplicate elements appear together. Traverse the array using two pointers to count the frequency of each distinct element, while maintaining the elements with the highest and second-highest frequencies. If multiple elements have the same frequency, choose the smaller element. Finally, return the element with the second-highest frequency.
+
+__Dry Run__
+![](countFreq4.png)
+
+```cpp
+int solve(vector<int>& arr) 
+{
+    sort(arr.begin(), arr.end());
+
+    int left= 0;
+    int firstHighestFrequency = 0;
+    int secondHighestFrequency = 0;
+    int firstHighestElement = -1;
+    int secondHighestElement = -1;
+
+    while (left < arr.size())
+    {
+        int right = left;
+        int currentFrequency = 0;
+
+        while (right < arr.size() && arr[left] == arr[right])
+        {
+            right++;
+        }
+
+        currentFrequency = right - left;
+        int currentElement = arr[left];
+
+        if(currentFrequency > firstHighestFrequency)
+        {
+            secondHighestFrequency = firstHighestFrequency;
+            secondHighestElement = firstHighestElement;
+            firstHighestFrequency = currentFrequency;
+            firstHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == firstHighestFrequency && currentElement < firstHighestElement)
+            firstHighestElement = currentElement;
+
+        if(currentFrequency < firstHighestFrequency && currentFrequency > secondHighestFrequency)
+        {
+            secondHighestFrequency = currentFrequency;
+            secondHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == secondHighestFrequency && currentElement < secondHighestElement)
+            secondHighestElement = currentElement;
+
+        left = right;
+    }
+    return secondHighestElement;
+}
+
+```
+__Time:O(N Log N) & Space:O(1)__ 
+
