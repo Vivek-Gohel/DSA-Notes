@@ -40,7 +40,7 @@ __Time:O(N^2) & Space:O(1)__
 
 ## [Second Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/second-highest-occurring-element)
 
-__Algorithm__ For each element, count its total occurrences by comparing it with every other element in the array. Maintain the elements with the highest and second-highest frequencies, updating them whenever a higher frequency or a smaller element with the same frequency is found. Finally, return the element with the second-highest frequency.
+__Algorithm__ For every element, use a nested loop to count its total occurrences in the array. If its frequency is greater than the current highest frequency, move the previous highest-frequency element to second place and update the highest-frequency element. Otherwise, if its frequency is smaller than the highest frequency but greater than the second-highest frequency, update the second-highest element. If two elements have the same frequency, choose the smaller element. Finally, return the element with the second-highest frequency.
 
 __Dry Run__
 ![](countFreq3.png)
