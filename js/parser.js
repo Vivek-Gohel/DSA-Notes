@@ -20,6 +20,7 @@ const DSAParser = (() => {
     { match: /codeforces\.com/i, name: "Codeforces", class: "platform-codeforces" },
     { match: /codechef\.com/i, name: "CodeChef", class: "platform-codechef" },
     { match: /atcoder\.jp/i, name: "AtCoder", class: "platform-atcoder" },
+    { match: /takeuforward\.org/i, name: "takeUforward", class: "platform-tuf" },
     { match: /cses\.fi/i, name: "CSES", class: "platform-cses" },
   ];
 
