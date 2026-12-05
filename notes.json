@@ -36,9 +36,14 @@
     "Sorting Algorithms",
     "Time Complexity"
   ],
-  "Strings": [],
+  "Strings": [
+    "Two Pointers"
+  ],
   "Trees": [
     "Traversals"
   ],
-  "Tries": []
+  "Tries": [],
+  "Two Pointers": [
+    "Extra Problems"
+  ]
 }
