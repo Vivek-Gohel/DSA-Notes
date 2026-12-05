@@ -4,6 +4,8 @@
 
 __Algorithm__ Use an unordered map to store the frequency of each element while traversing the array. For every element, increase its frequency and update the answer if it has a higher frequency or if it has the same frequency but a smaller value. Finally, return the element with the highest frequency.
 
+__Time:O(N) & Space:O(N)__ 
+
 __Dry Run__
 ![](hashingCountFreq.png)
 
@@ -28,13 +30,14 @@ int solve(vector<int>& arr) {
     return answer;
 }
 ```
-__Time:O(N) & Space:O(N)__ 
 
 ---
 
 ## [Second Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/second-highest-occurring-element)
 
 __Algorithm__ Use an unordered map to count the frequency of each distinct element in the array. Traverse the map and maintain the elements with the highest and second-highest frequencies, updating them whenever a higher frequency or a smaller element with the same frequency is found. Finally, return the element with the second-highest frequency.
+
+__Time:O(N) & Space:O(N)__ 
 
 __Dry Run__
 ![](hashingCountFreq2.png)
@@ -82,4 +85,3 @@ int solve(vector<int>& arr)
     return secondHighestElement;
 }
 ```
-__Time:O(N) & Space:O(N)__ 
