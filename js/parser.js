@@ -228,24 +228,35 @@ const DSAParser = (() => {
       }
 
       // Complexity line: __Time:O(N) & Space:O(1)__ (also allows trailing notes)
-      const complexityMatch = line.match(/^__\s*(Time\s*:.*?Space\s*:.*?)\s*__(.*)$/i);
+
+      // Complexity line
+      const complexityMatch = line.match(
+        /^__\s*(Time\s*:\s*.*?Space\s*:\s*.*?)\s*__(.*)$/i
+      );
+
       if (complexityMatch) {
         flushPlain();
+
         const pills = buildComplexityPills(complexityMatch[1]);
-        const extraNote = complexityMatch[2] ? complexityMatch[2].trim() : "";
+
+        const extraNote = complexityMatch[2]
+          ? complexityMatch[2].trim()
+          : "";
+
+        // Always render complexity at its original position.
+        // Never move it into the problem card header.
         if (pills) {
-          if (inProblemCard && currentCardId && !cardComplexity[currentCardId]) {
-            cardComplexity[currentCardId] = pills;
-          } else {
-            html += `<div class="badge-row" style="margin:10px 0">${pills}</div>`;
-          }
+          html += `<div class="badge-row" style="margin:10px 0">${pills}</div>`;
         }
+
         if (extraNote) {
           html += `<p style="font-size:13px;color:var(--text-dim);margin:6px 0">${escapeHtml(extraNote)}</p>`;
         }
+
         i++;
         continue;
       }
+
 
       // Labeled section: __Observation__, __Algorithm__, __Mistakes__, __Pattern__, __Dry Run__
       const labelMatch = line.match(/^__\s*(Observation|Algorithm|Mistakes|Pattern|Dry\s*Run)\s*__\s*(.*)$/i);
