@@ -74,9 +74,7 @@ public:
             pq.pop();
 
             while(count--) 
-            {
                 ans += ch;
-            } 
         }
 
         return ans;
