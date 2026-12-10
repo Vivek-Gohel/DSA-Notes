@@ -50,7 +50,7 @@ public:
 
 __Better Algorithm__ First, use an unordered map to count the frequency of each character in the string. Insert each character and its frequency into a max heap, where the character with the highest frequency stays at the top. Then, repeatedly extract the character with the highest frequency and append it to the answer string as many times as its frequency. Continue until the heap is empty and return the sorted string.
 
-__Time:O(N + k log k) & Space:O(N + k)__ or __Time:O(N log k) & Space:O(N)__ 
+__Time:O(N + k log k) & Space:O(N + k)__ 
 
 ```cpp
 class Solution {
