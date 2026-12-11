@@ -236,6 +236,8 @@ const DSAParser = (() => {
 
       // H2 problem: ## [Title](url)
       const problemMatch = line.match(/^##\s+\[(.+?)\]\(([^)]*)\)\s*$/);
+      // H2 problem: ## [Title](url) or ## [Title]()
+      const problemMatch = line.match(/^##\s+\[(.+?)\]\(([^)]*)\)\s*$/);
       if (problemMatch) {
         flushPlain();
         closeProblemCard();
@@ -247,13 +249,17 @@ const DSAParser = (() => {
         cardPatterns[currentCardId] = new Set();
         toc.push({ id, text: title, level: 2 });
 
+        const actionBtn = url
+          ? `<a class="open-problem-btn ${platform.btnClass}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(platform.name)}
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>`
+          : "";
+
         html += `<div class="problem-card" id="${id}" data-patterns="<!--PATTERNS_${currentCardId}-->">
           <div class="problem-card-head">
             <h3 class="problem-title">${escapeHtml(title)}</h3>
-            <a class="open-problem-btn ${platform.btnClass}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(platform.name)}
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
+            ${actionBtn}
           </div>`;
         inProblemCard = true;
         hasApproach = false;
