@@ -16,10 +16,11 @@ const Sidebar = (() => {
   let activeTopic = null;
   let activeFile = null;
   let activePattern = null;
+
   let onSelectCallback = null;
   let onSelectPatternCallback = null;
 
-  // Put your exact folder names from Notes/ in the order you want
+  // Customize your sidebar order here (must match exact folder names in Notes/)
   const TOPIC_ORDER = [
     "Maths",
     "Arrays",
@@ -35,7 +36,7 @@ const Sidebar = (() => {
     "Binary Search Trees",
     "Graphs",
     "DP",
-    "Tries"
+    "Tries",
   ];
 
   function sortTopics(data) {
@@ -148,7 +149,7 @@ const Sidebar = (() => {
     notesData = data;
     if (pData) patternsData = pData;
 
-    const topics = Object.keys(notesData).sort((a, b) => a.localeCompare(b));
+    const topics = sortTopics(notesData);
     const patterns = Object.keys(patternsData.patterns || {}).sort(
       (a, b) => patternsData.patterns[b].length - patternsData.patterns[a].length
     );
@@ -298,7 +299,7 @@ const Sidebar = (() => {
   }
 
   function getFlatList() {
-    const topics = Object.keys(notesData).sort((a, b) => a.localeCompare(b));
+    const topics = sortTopics(notesData);
     const flat = [];
     topics.forEach((topic) => {
       notesData[topic].forEach((file) => flat.push({ topic, file }));
