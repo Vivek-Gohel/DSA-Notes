@@ -146,7 +146,7 @@ A) Suppose a = 1000000000, b = 5. The algorithm never performs work proportional
 
 ---
 
-## [Find LCM of two numbers]
+## [Find LCM of two numbers]()
 
 __Bruteforce__ Find the larger and smaller numbers, then repeatedly add the larger number to a candidate until it becomes divisible by the smaller number. Return the candidate as the LCM.
 
