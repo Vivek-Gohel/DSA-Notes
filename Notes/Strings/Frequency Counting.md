@@ -103,7 +103,6 @@ public:
             char ch = p.first;
             int count = p.second;
             box[count].push_back(ch);
-            count != 10;
         }
 
         string ans = "";

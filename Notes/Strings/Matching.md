@@ -2,7 +2,7 @@
 
 ## [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/)
 
-__Optimal Algorithm__ Start by assuming the first string is the longest common prefix. Compare it with each subsequent string character by character until a mismatch or the end of either string is reached. Update the answer to contain only the matching prefix using substr(). Repeat this process for all strings and finally return the remaining common prefix.
+__Optimal__ Start by assuming the first string is the longest common prefix. Compare it with each subsequent string character by character until a mismatch or the end of either string is reached. Update the answer to contain only the matching prefix using substr(). Repeat this process for all strings and finally return the remaining common prefix.
 
 __Time:O(N x M) & Space:O(M)__ 
 
@@ -33,7 +33,7 @@ public:
 
 ## [Rotate String](https://leetcode.com/problems/rotate-string/description/)
 
-__Brute Algorithm__ First, check whether both strings have the same length; otherwise, return false. Traverse the string and consider every possible rotation by splitting it into two parts: a suffix starting after the current index and a prefix ending at the current index. Join the suffix and prefix in reverse order to create a rotated string, then compare it with goal. If any rotation matches, return true; otherwise, return false after checking all rotations.
+__Brute__ First, check whether both strings have the same length; otherwise, return false. Traverse the string and consider every possible rotation by splitting it into two parts: a suffix starting after the current index and a prefix ending at the current index. Join the suffix and prefix in reverse order to create a rotated string, then compare it with goal. If any rotation matches, return true; otherwise, return false after checking all rotations.
 
 __Time:O(N^2) & Space:O(N)__ 
 
@@ -62,7 +62,7 @@ public:
 };
 ```
 
-__Optimal Algorithm__ First, check whether both strings have the same length; otherwise, return false. Concatenate the original string with itself to create a doubled string containing all possible rotations of the original string. Use find() to check whether goal exists inside the doubled string. If it is found, return true; otherwise, return false.
+__Optimal__ First, check whether both strings have the same length; otherwise, return false. Concatenate the original string with itself to create a doubled string containing all possible rotations of the original string. Use find() to check whether goal exists inside the doubled string. If it is found, return true; otherwise, return false.
 
 __Time:O(N) & Space:O(N)__ 
 

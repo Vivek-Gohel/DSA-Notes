@@ -2,15 +2,15 @@
 
 ## [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/description/)
 
-__Brute Algorithm__ Create a new string by traversing the original string and keeping only alphanumeric characters, converting all uppercase letters to lowercase. Create another string by copying the cleaned string and reversing it. Finally, compare both strings; if they are equal, return true because the original string is a palindrome, otherwise return false.
+__Bruteforce__ Create a new string by traversing the original string and keeping only alphanumeric characters, converting all uppercase letters to lowercase. Create another string by copying the cleaned string and reversing it. Finally, compare both strings; if they are equal, return true because the original string is a palindrome, otherwise return false.
 
 __Time:O(N) & Space:O(N)__ 
 
-__Better Algorithm__ First, create a new string by traversing the original string, keeping only alphanumeric characters and converting uppercase letters to lowercase. Then, initialize two pointers at the beginning and end of the cleaned string and compare the characters at both positions. If any characters do not match, return false; otherwise, move both pointers towards the center until they meet or cross. If all characters match, return true
+__Better__ First, create a new string by traversing the original string, keeping only alphanumeric characters and converting uppercase letters to lowercase. Then, initialize two pointers at the beginning and end of the cleaned string and compare the characters at both positions. If any characters do not match, return false; otherwise, move both pointers towards the center until they meet or cross. If all characters match, return true
 
 __Time:O(N) & Space:O(N)__ 
 
-__Optimal Algorithm__ Use two pointers, one starting from the beginning and the other from the end of the string. Move both pointers inward, skipping any characters that are not letters or digits, and convert uppercase letters to lowercase before comparing them. If the characters do not match, return false; otherwise, continue moving both pointers towards the center. If all characters match, return true, meaning the string is a palindrome.
+__Optimal__ Use two pointers, one starting from the beginning and the other from the end of the string. Move both pointers inward, skipping any characters that are not letters or digits, and convert uppercase letters to lowercase before comparing them. If the characters do not match, return false; otherwise, continue moving both pointers towards the center. If all characters match, return true, meaning the string is a palindrome.
 
 __Time:O(N) & Space:O(1)__ 
 
