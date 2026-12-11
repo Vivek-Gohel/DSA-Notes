@@ -1,12 +1,12 @@
 /**
  * parser.js
  * ---------------------------------------------------
- * Turns raw Markdown into the site's Vibrant Dracula UI:
- * # PATTERN NAME            -> Pattern header + subtitle
+ * Turns raw Markdown into the Calm Blue + Pink Patterns UI:
+ * # SECTION NAME            -> Section header + subtitle
  * ## [Title](url)           -> Problem card + dynamic platform button
- * __Bruteforce__            -> Orange flat callout (also accepts __Brute Force__)
- * __Better__                -> Cyan/Blue flat callout
- * __Optimal__               -> Green flat callout
+ * __Bruteforce__            -> Orange flat callout (optional [Pattern])
+ * __Better [Pattern]__      -> Calm Blue flat callout + pink # Pattern pill
+ * __Optimal [Pattern]__     -> Green flat callout + pink # Pattern pill
  * __Mistakes__              -> Red flat callout
  * __Dry Run__ / __Pattern__ -> Purple flat callout
  * __Observation__/__Algorithm__ -> Still supported for older notes
@@ -25,8 +25,11 @@ const DSAParser = (() => {
     { match: /cses\.fi/i, name: "CSES", btnClass: "btn-cses" },
   ];
 
-  const LABEL_REGEX = /^__\s*(Brute\s*Force|Better|Optimal|Observation|Algorithm|Mistakes|Pattern|Dry\s*Run)\s*__\s*(.*)$/i;
-  const STOP_REGEX = /^__\s*(Brute\s*Force|Better|Optimal|Observation|Algorithm|Mistakes|Pattern|Dry\s*Run|Time\s*:)/i;
+  const LABEL_REGEX =
+    /^__\s*(Brute\s*Force|Bruteforce|Better|Optimal|Observation|Algorithm|Mistakes|Pattern|Dry\s*Run)(?:\s*\[([^\]]+)\])?\s*__\s*(.*)$/i;
+
+  const STOP_REGEX =
+    /^__\s*(Brute\s*Force|Bruteforce|Better|Optimal|Observation|Algorithm|Mistakes|Pattern|Dry\s*Run|Time\s*:)/i;
 
   function detectPlatform(url) {
     for (const p of PLATFORMS) {
@@ -106,10 +109,17 @@ const DSAParser = (() => {
     return pills;
   }
 
-  function renderCallout(kind, label, bodyMd) {
+  function renderCallout(kind, label, patternTag, bodyMd) {
+    const patternPill = patternTag
+      ? `<button class="pattern-pill-btn" type="button" data-pattern-jump="${escapeHtml(patternTag)}" title="Filter by ${escapeHtml(patternTag)}"># ${escapeHtml(patternTag)}</button>`
+      : "";
+
     return `
       <div class="callout callout-${kind}">
-        <div class="callout-label">${escapeHtml(label)}</div>
+        <div class="callout-top">
+          <span class="callout-label">${escapeHtml(label)}</span>
+          ${patternPill}
+        </div>
         <div class="callout-body">${renderInline(bodyMd)}</div>
       </div>`;
   }
@@ -122,7 +132,13 @@ const DSAParser = (() => {
 
     let plainBuffer = [];
     let inProblemCard = false;
+    let inApproach = false;
     let hasApproach = false;
+
+    let cardCounter = 0;
+    let currentCardId = null;
+    const cardPatterns = {};
+    const pagePatternCounts = new Map();
 
     function flushPlain() {
       if (plainBuffer.length) {
@@ -131,11 +147,25 @@ const DSAParser = (() => {
       }
     }
 
+    function closeApproach() {
+      if (inApproach) {
+        html += `</div>`;
+        inApproach = false;
+      }
+    }
+
     function closeProblemCard() {
+      closeApproach();
       if (inProblemCard) {
+        if (currentCardId && cardPatterns[currentCardId]) {
+          cardPatterns[currentCardId].forEach((pat) => {
+            pagePatternCounts.set(pat, (pagePatternCounts.get(pat) || 0) + 1);
+          });
+        }
         html += `</div>`;
         inProblemCard = false;
         hasApproach = false;
+        currentCardId = null;
       }
     }
 
@@ -158,7 +188,7 @@ const DSAParser = (() => {
         continue;
       }
 
-      // H1 pattern header: # SOMETHING
+      // H1 section header: # SOMETHING
       const h1Match = line.match(/^#\s+(.+?)\s*$/);
       if (h1Match) {
         flushPlain();
@@ -177,7 +207,7 @@ const DSAParser = (() => {
           i = peek + 1;
         }
 
-        const eyebrow = /extra/i.test(text) ? "Practice" : "Pattern";
+        const eyebrow = /extra/i.test(text) ? "Practice" : "Section";
         html += `<div class="pattern-header" id="${id}">
           <div class="pattern-eyebrow">${eyebrow}</div>
           <h2>${escapeHtml(text)}</h2>
@@ -195,9 +225,11 @@ const DSAParser = (() => {
         const url = problemMatch[2].trim();
         const platform = detectPlatform(url);
         const id = slugify(title);
+        currentCardId = "card-" + ++cardCounter;
+        cardPatterns[currentCardId] = new Set();
         toc.push({ id, text: title, level: 2 });
 
-        html += `<div class="problem-card" id="${id}">
+        html += `<div class="problem-card" id="${id}" data-patterns="<!--PATTERNS_${currentCardId}-->">
           <div class="problem-card-head">
             <h3 class="problem-title">${escapeHtml(title)}</h3>
             <a class="open-problem-btn ${platform.btnClass}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
@@ -224,7 +256,7 @@ const DSAParser = (() => {
         continue;
       }
 
-      // Complexity line: __Time:O(N) & Space:O(1)__ (stays inline under its approach)
+      // Complexity line: __Time:O(N) & Space:O(1)__ (stays inline inside active approach)
       const complexityMatch = line.match(/^__\s*(Time\s*:.*?Space\s*:.*?)\s*__(.*)$/i);
       if (complexityMatch) {
         flushPlain();
@@ -245,18 +277,27 @@ const DSAParser = (() => {
       if (labelMatch) {
         flushPlain();
         const rawLabel = labelMatch[1].trim();
+        const patternTag = labelMatch[2] ? labelMatch[2].trim() : "";
         const kind = rawLabel.toLowerCase().replace(/\s+/g, "");
         const displayLabel = kind === "bruteforce" ? "Bruteforce" : rawLabel;
+        const isApproach = kind === "bruteforce" || kind === "better" || kind === "optimal";
 
-        // Auto-add a subtle divider between multiple approaches in the same problem card
-        if (inProblemCard && (kind === "bruteforce" || kind === "better" || kind === "optimal")) {
+        if (isApproach && inProblemCard) {
+          closeApproach();
           if (hasApproach) {
             html += `<div class="approach-sep"></div>`;
           }
           hasApproach = true;
+          if (patternTag && currentCardId) {
+            cardPatterns[currentCardId].add(patternTag);
+          }
+          html += `<div class="approach-block" data-pattern="${escapeHtml(patternTag)}">`;
+          inApproach = true;
+        } else {
+          closeApproach();
         }
 
-        const bodyLines = [labelMatch[2]];
+        const bodyLines = [labelMatch[3]];
         i++;
         while (i < lines.length) {
           const l = lines[i];
@@ -272,7 +313,7 @@ const DSAParser = (() => {
           bodyLines.push(l);
           i++;
         }
-        html += renderCallout(kind, displayLabel, bodyLines.join("\n"));
+        html += renderCallout(kind, displayLabel, patternTag, bodyLines.join("\n"));
         continue;
       }
 
@@ -291,7 +332,34 @@ const DSAParser = (() => {
     flushPlain();
     closeProblemCard();
 
-    return { html, toc };
+    // Inject collected pattern list into each problem card
+    html = html.replace(/<!--PATTERNS_(card-\d+)-->/g, (_, cid) =>
+      cardPatterns[cid] ? escapeHtml(Array.from(cardPatterns[cid]).join("|")) : ""
+    );
+
+    // If this note has any [Pattern] tags, prepend the live filter bar at the top
+    if (pagePatternCounts.size > 0) {
+      const chips = Array.from(pagePatternCounts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(
+          ([pat, cnt]) =>
+            `<button class="filter-chip" type="button" data-pattern-filter="${escapeHtml(pat)}"># ${escapeHtml(pat)} (${cnt})</button>`
+        )
+        .join("");
+
+      const filterBar = `
+        <div class="filter-bar">
+          <div class="filter-left">
+            <span class="filter-label">Filter by Pattern:</span>
+            <button class="filter-chip active" type="button" data-pattern-filter="ALL">All (${cardCounter})</button>
+            ${chips}
+          </div>
+        </div>`;
+
+      html = filterBar + html;
+    }
+
+    return { html, toc, patterns: Array.from(pagePatternCounts.keys()) };
   }
 
   return { parse, detectPlatform, slugify };

@@ -107,6 +107,43 @@ const UI = (() => {
     });
   }
 
+  // ---------- In-Page Pattern Filter (clicks on filter chips or # Pattern pills) ----------
+  function initPagePatternFilter() {
+    function applyPatternFilter(selected) {
+      const chips = noteView.querySelectorAll(".filter-chip[data-pattern-filter]");
+      chips.forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.patternFilter === selected);
+      });
+
+      noteView.querySelectorAll(".problem-card").forEach((card) => {
+        const patterns = (card.dataset.patterns || "").split("|").filter(Boolean);
+        const matchCard = selected === "ALL" || patterns.includes(selected);
+        card.classList.toggle("hidden", !matchCard);
+
+        card.querySelectorAll(".approach-block").forEach((block) => {
+          const isMatch = selected === "ALL" || block.dataset.pattern === selected;
+          block.classList.toggle("dimmed", !isMatch);
+        });
+      });
+    }
+
+    noteView.addEventListener("click", (e) => {
+      const chip = e.target.closest(".filter-chip[data-pattern-filter]");
+      if (chip) {
+        applyPatternFilter(chip.dataset.patternFilter);
+        return;
+      }
+
+      const pill = e.target.closest(".pattern-pill-btn[data-pattern-jump]");
+      if (pill) {
+        const targetPat = pill.dataset.patternJump;
+        const activeChip = noteView.querySelector(".filter-chip.active");
+        const next = activeChip && activeChip.dataset.patternFilter === targetPat ? "ALL" : targetPat;
+        applyPatternFilter(next);
+      }
+    });
+  }
+
   // ---------- Table of contents + scroll spy ----------
   function buildTOC(toc) {
     tocList.innerHTML = "";
@@ -192,6 +229,7 @@ const UI = (() => {
     initSidebarToggle();
     initCopyButtons();
     initImageLightbox();
+    initPagePatternFilter();
   }
 
   return { init, buildTOC, updatePrevNext };
