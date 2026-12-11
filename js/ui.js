@@ -136,10 +136,7 @@ const UI = (() => {
 
       const pill = e.target.closest(".pattern-pill-btn[data-pattern-jump]");
       if (pill) {
-        const targetPat = pill.dataset.patternJump;
-        const activeChip = noteView.querySelector(".filter-chip.active");
-        const next = activeChip && activeChip.dataset.patternFilter === targetPat ? "ALL" : targetPat;
-        applyPatternFilter(next);
+        Sidebar.selectPattern(pill.dataset.patternJump);
       }
     });
   }

@@ -1,13 +1,11 @@
 /**
  * search.js
  * ---------------------------------------------------
- * Global search across topics, file/problem names, pattern
- * headers, and full markdown content.
- *
- * Note content is NOT fetched at startup (per the "load
- * markdown only when clicked" performance rule). Instead,
- * the content index is built lazily the first time the user
- * actually searches, then cached in memory for the session.
+ * Combined search across:
+ *   1. Auto-collected Patterns (# Hashing, # Two Pointers...)
+ *   2. Topic Files (Arrays / Hashing, Graphs / BFS...)
+ *   3. Individual Problems (supports multi-word combos like
+ *      "arrays hashing" or "linked list fast")
  * ---------------------------------------------------
  */
 
@@ -15,28 +13,20 @@ const Search = (() => {
   const input = document.getElementById("searchInput");
   const resultsBox = document.getElementById("searchResults");
 
-  let index = []; // {topic, file, patterns: [...], text: full lowercase content}
+  let fileIndex = []; // { topic, file, text }
   let indexReady = false;
   let indexBuilding = null;
   let activeIndex = -1;
+
   let onOpenCallback = null;
+  let onOpenPatternCallback = null;
 
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
-
-  function highlight(text, query) {
-    if (!query) return escapeHtml(text);
-    const idx = text.toLowerCase().indexOf(query.toLowerCase());
-    if (idx === -1) return escapeHtml(text);
-    return (
-      escapeHtml(text.slice(0, idx)) +
-      "<mark>" + escapeHtml(text.slice(idx, idx + query.length)) + "</mark>" +
-      escapeHtml(text.slice(idx + query.length))
-    );
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   async function buildIndex() {
@@ -48,84 +38,131 @@ const Search = (() => {
         data[topic].forEach((file) => entries.push({ topic, file }));
       });
 
-      const results = await Promise.all(
+      fileIndex = await Promise.all(
         entries.map(async ({ topic, file }) => {
           try {
             const res = await fetch(MarkdownLoader.notePath(topic, file));
             const raw = res.ok ? await res.text() : "";
-            const patterns = [...raw.matchAll(/^#\s+(.+)$/gm)].map((m) => m[1].trim());
-            return { topic, file, patterns, text: raw };
+            return { topic, file, text: raw.toLowerCase() };
           } catch {
-            return { topic, file, patterns: [], text: "" };
+            return { topic, file, text: "" };
           }
         })
       );
-
-      index = results;
       indexReady = true;
-      return index;
+      return fileIndex;
     })();
     return indexBuilding;
   }
 
-  function scoreEntry(entry, q) {
-    const query = q.toLowerCase();
-    let score = 0;
-    let matchType = "";
+  function renderResults(query) {
+    const clean = query.trim().toLowerCase();
+    const tokens = clean.split(/\s+/).filter(Boolean);
+    const pData = Sidebar.getPatternsData() || { patterns: {}, problems: [] };
+    const patternMap = pData.patterns || {};
+    const allProblems = pData.problems || [];
 
-    if (entry.file.toLowerCase().includes(query)) {
-      score += 100;
-      matchType = "Problem/File";
-    }
-    if (entry.topic.toLowerCase().includes(query)) {
-      score += 60;
-      matchType = matchType || "Topic";
-    }
-    const patternMatch = entry.patterns.find((p) => p.toLowerCase().includes(query));
-    if (patternMatch) {
-      score += 40;
-      matchType = matchType || `Pattern: ${patternMatch}`;
-    }
-    if (entry.text.toLowerCase().includes(query)) {
-      score += 10;
-      matchType = matchType || "Content";
-    }
-    return { score, matchType };
-  }
+    // 1. Matching Patterns
+    const matchedPatterns = Object.keys(patternMap)
+      .filter((pat) => tokens.every((t) => pat.toLowerCase().includes(t)))
+      .sort((a, b) => patternMap[b].length - patternMap[a].length)
+      .slice(0, 6);
 
-  function renderResults(items, query) {
-    if (items.length === 0) {
+    // 2. Matching Individual Problems (topic + file + title + pattern tags)
+    const matchedProblems = allProblems
+      .filter((p) => {
+        const blob = `${p.title} ${p.topic} ${p.file} ${p.patterns.join(" ")}`.toLowerCase();
+        return tokens.every((t) => blob.includes(t));
+      })
+      .slice(0, 10);
+
+    // 3. Matching Topic Files (by topic, filename, or full markdown text)
+    const matchedFiles = fileIndex
+      .filter((entry) => {
+        const blob = `${entry.topic} ${entry.file} ${entry.text}`;
+        return tokens.every((t) => blob.includes(t));
+      })
+      .slice(0, 8);
+
+    let html = "";
+
+    if (matchedPatterns.length) {
+      html += `<div class="sr-group-label">Patterns</div>`;
+      matchedPatterns.forEach((pat) => {
+        const cnt = patternMap[pat].length;
+        html += `
+          <a href="#" class="sr-item sr-item-row" data-sr-type="pattern" data-pattern="${escapeHtml(pat)}">
+            <div>
+              <div class="sr-item-title"># ${escapeHtml(pat)}</div>
+              <div class="sr-item-meta">${cnt} ${cnt === 1 ? "problem" : "problems"} across all topics</div>
+            </div>
+            <span class="sr-tag">Pattern</span>
+          </a>`;
+      });
+    }
+
+    if (matchedProblems.length) {
+      html += `<div class="sr-group-label">Problems</div>`;
+      matchedProblems.forEach((p) => {
+        const pats = p.patterns.length ? " · " + p.patterns.map((x) => `#${x}`).join(", ") : "";
+        html += `
+          <a href="#" class="sr-item sr-item-row" data-sr-type="problem" data-topic="${escapeHtml(p.topic)}" data-file="${escapeHtml(p.file)}" data-prob-id="${escapeHtml(p.id)}">
+            <div>
+              <div class="sr-item-title">${escapeHtml(p.title)}</div>
+              <div class="sr-item-meta">${escapeHtml(p.topic)} / ${escapeHtml(p.file)}${escapeHtml(pats)}</div>
+            </div>
+            <span class="sr-tag topic-tag">${escapeHtml(p.topic)}</span>
+          </a>`;
+      });
+    }
+
+    if (matchedFiles.length) {
+      html += `<div class="sr-group-label">Notes &amp; Topics</div>`;
+      matchedFiles.forEach((entry) => {
+        html += `
+          <a href="#" class="sr-item sr-item-row" data-sr-type="file" data-topic="${escapeHtml(entry.topic)}" data-file="${escapeHtml(entry.file)}">
+            <div>
+              <div class="sr-item-title">${escapeHtml(entry.file)}</div>
+              <div class="sr-item-meta">${escapeHtml(entry.topic)}</div>
+            </div>
+            <span class="sr-tag topic-tag">Topic</span>
+          </a>`;
+      });
+    }
+
+    if (!html) {
       resultsBox.innerHTML = `<div class="sr-empty">No matches for "${escapeHtml(query)}"</div>`;
       resultsBox.classList.remove("hidden");
+      activeIndex = -1;
       return;
     }
 
-    resultsBox.innerHTML = items
-      .slice(0, 20)
-      .map(
-        (item, i) => `
-        <a href="#" class="sr-item${i === 0 ? " active" : ""}" data-topic="${escapeHtml(item.entry.topic)}" data-file="${escapeHtml(item.entry.file)}">
-          <div class="sr-item-title">${highlight(item.entry.file, query)}</div>
-          <div class="sr-item-meta">${escapeHtml(item.entry.topic)} · ${escapeHtml(item.matchType)}</div>
-        </a>`
-      )
-      .join("");
-
+    resultsBox.innerHTML = html;
     resultsBox.classList.remove("hidden");
-    activeIndex = 0;
 
-    resultsBox.querySelectorAll(".sr-item").forEach((el) => {
+    const items = [...resultsBox.querySelectorAll(".sr-item")];
+    activeIndex = 0;
+    if (items[0]) items[0].classList.add("active");
+
+    items.forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
-        openResult(el.dataset.topic, el.dataset.file);
+        openElement(el);
       });
     });
   }
 
-  function openResult(topic, file) {
+  function openElement(el) {
     resultsBox.classList.add("hidden");
     input.value = "";
-    if (onOpenCallback) onOpenCallback(topic, file);
+    const type = el.dataset.srType;
+    if (type === "pattern") {
+      if (onOpenPatternCallback) onOpenPatternCallback(el.dataset.pattern);
+    } else if (type === "problem") {
+      if (onOpenCallback) onOpenCallback(el.dataset.topic, el.dataset.file, el.dataset.probId);
+    } else {
+      if (onOpenCallback) onOpenCallback(el.dataset.topic, el.dataset.file, null);
+    }
   }
 
   async function runSearch(query) {
@@ -140,12 +177,7 @@ const Search = (() => {
       await buildIndex();
     }
 
-    const scored = index
-      .map((entry) => ({ entry, ...scoreEntry(entry, query) }))
-      .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    renderResults(scored, query);
+    renderResults(query);
   }
 
   function moveActive(delta) {
@@ -159,8 +191,7 @@ const Search = (() => {
 
   function confirmActive() {
     const items = [...resultsBox.querySelectorAll(".sr-item")];
-    const el = items[activeIndex];
-    if (el) openResult(el.dataset.topic, el.dataset.file);
+    if (items[activeIndex]) openElement(items[activeIndex]);
   }
 
   function bindEvents() {
@@ -183,7 +214,6 @@ const Search = (() => {
       }
     });
 
-    // Global "/" shortcut to focus search
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && document.activeElement !== input) {
         e.preventDefault();
@@ -196,9 +226,13 @@ const Search = (() => {
     onOpenCallback = cb;
   }
 
+  function onOpenPattern(cb) {
+    onOpenPatternCallback = cb;
+  }
+
   function init() {
     bindEvents();
   }
 
-  return { init, onOpen, buildIndex };
+  return { init, onOpen, onOpenPattern, buildIndex };
 })();

@@ -1,0 +1,201 @@
+{
+  "patterns": {},
+  "problems": [
+    {
+      "topic": "Arrays",
+      "file": "Frequency Counting",
+      "id": "highest-occurring-element-in-an-array",
+      "title": "Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Frequency Counting",
+      "id": "second-highest-occurring-element-in-an-array",
+      "title": "Second Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Hashing",
+      "id": "highest-occurring-element-in-an-array",
+      "title": "Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Hashing",
+      "id": "second-highest-occurring-element-in-an-array",
+      "title": "Second Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Two Pointers",
+      "id": "remove-duplicates-from-sorted-array",
+      "title": "Remove Duplicates from Sorted Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Two Pointers",
+      "id": "highest-occurring-element-in-an-array",
+      "title": "Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Two Pointers",
+      "id": "two-sum",
+      "title": "Two Sum",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Two Pointers",
+      "id": "second-highest-occurring-element-in-an-array",
+      "title": "Second Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Two Pointers",
+      "id": "remove-duplicates-from-sorted-array",
+      "title": "Remove Duplicates from Sorted Array",
+      "patterns": []
+    },
+    {
+      "topic": "DP",
+      "file": "1D",
+      "id": "climbing-stairs",
+      "title": "Climbing Stairs",
+      "patterns": []
+    },
+    {
+      "topic": "DP",
+      "file": "1D",
+      "id": "house-robber",
+      "title": "House Robber",
+      "patterns": []
+    },
+    {
+      "topic": "DP",
+      "file": "1D",
+      "id": "min-cost-climbing-stairs",
+      "title": "Min Cost Climbing Stairs",
+      "patterns": []
+    },
+    {
+      "topic": "Graphs",
+      "file": "BFS",
+      "id": "rotting-oranges",
+      "title": "Rotting Oranges",
+      "patterns": []
+    },
+    {
+      "topic": "Graphs",
+      "file": "BFS",
+      "id": "flood-fill",
+      "title": "Flood Fill",
+      "patterns": []
+    },
+    {
+      "topic": "Graphs",
+      "file": "DFS",
+      "id": "number-of-islands",
+      "title": "Number of Islands",
+      "patterns": []
+    },
+    {
+      "topic": "Graphs",
+      "file": "DFS",
+      "id": "flood-fill",
+      "title": "Flood Fill",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Frequency Counting",
+      "id": "valid-anagram",
+      "title": "Valid Anagram",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Frequency Counting",
+      "id": "sort-characters-by-frequency",
+      "title": "Sort Characters By Frequency",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Greedy",
+      "id": "largest-odd-number-in-string",
+      "title": "Largest Odd Number in String",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Hashing",
+      "id": "isomorphic-strings",
+      "title": "Isomorphic Strings",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Matching",
+      "id": "longest-common-prefix",
+      "title": "Longest Common Prefix",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Matching",
+      "id": "rotate-string",
+      "title": "Rotate String",
+      "patterns": []
+    },
+    {
+      "topic": "Strings",
+      "file": "Two Pointers",
+      "id": "valid-palindrome",
+      "title": "Valid Palindrome",
+      "patterns": []
+    },
+    {
+      "topic": "Trees",
+      "file": "Traversals",
+      "id": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "patterns": []
+    },
+    {
+      "topic": "Trees",
+      "file": "Traversals",
+      "id": "binary-tree-level-order-traversal",
+      "title": "Binary Tree Level Order Traversal",
+      "patterns": []
+    },
+    {
+      "topic": "Trees",
+      "file": "Traversals",
+      "id": "minimum-depth-of-binary-tree",
+      "title": "Minimum Depth of Binary Tree",
+      "patterns": []
+    },
+    {
+      "topic": "Two Pointers",
+      "file": "Extra Problems",
+      "id": "second-highest-occurring-element-in-an-array",
+      "title": "Second Highest Occurring Element in an Array",
+      "patterns": []
+    },
+    {
+      "topic": "Two Pointers",
+      "file": "Extra Problems",
+      "id": "remove-duplicates-from-sorted-array",
+      "title": "Remove Duplicates from Sorted Array",
+      "patterns": []
+    }
+  ]
+}
