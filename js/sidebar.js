@@ -22,7 +22,7 @@ const Sidebar = (() => {
 
   // Customize your sidebar order here (must match exact folder names in Notes/)
   const TOPIC_ORDER = [
-    "Maths",
+    "Maths ",
     "Arrays",
     "Strings",
     "Binary Search",
