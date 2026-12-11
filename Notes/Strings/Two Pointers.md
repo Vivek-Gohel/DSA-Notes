@@ -10,7 +10,7 @@ __Better__ First, create a new string by traversing the original string, keeping
 
 __Time:O(N) & Space:O(N)__ 
 
-__Optimal__ Use two pointers, one starting from the beginning and the other from the end of the string. Move both pointers inward, skipping any characters that are not letters or digits, and convert uppercase letters to lowercase before comparing them. If the characters do not match, return false; otherwise, continue moving both pointers towards the center. If all characters match, return true, meaning the string is a palindrome.
+__Optimal [Two Pointers]__ Use two pointers, one starting from the beginning and the other from the end of the string. Move both pointers inward, skipping any characters that are not letters or digits, and convert uppercase letters to lowercase before comparing them. If the characters do not match, return false; otherwise, continue moving both pointers towards the center. If all characters match, return true, meaning the string is a palindrome.
 
 __Time:O(N) & Space:O(1)__ 
 

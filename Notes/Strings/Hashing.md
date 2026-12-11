@@ -2,7 +2,7 @@
 
 ## [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/description/)
 
-__Optimal__ First, check whether both strings have the same length. Use two hash maps to remember which character in one string is paired with which character in the other string. Traverse both strings together and check whether each character is already mapped to a different character. If either mapping conflicts, return false. Otherwise, store the character pair in both maps to ensure that each character has a unique matching character. If all pairs are consistent, return true.
+__Optimal [Hashing]__ First, check whether both strings have the same length. Use two hash maps to remember which character in one string is paired with which character in the other string. Traverse both strings together and check whether each character is already mapped to a different character. If either mapping conflicts, return false. Otherwise, store the character pair in both maps to ensure that each character has a unique matching character. If all pairs are consistent, return true.
 
 __Time:O(N) & Space:O(1)__ 
 

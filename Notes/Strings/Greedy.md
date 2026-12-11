@@ -2,7 +2,7 @@
 
 ## [Largest Odd Number in String](https://leetcode.com/problems/largest-odd-number-in-string/)
 
-__Optimal__ First, check the last digit of the given number string. If it is odd, return the entire string because the number is already odd. Otherwise, traverse the string from right to left to find the first odd digit. Once found, return the substring from the beginning up to that digit, excluding all digits after it. If no odd digit is found, return an empty string because no odd number can be formed.
+__Optimal [Greedy + Traversal]__ First, check the last digit of the given number string. If it is odd, return the entire string because the number is already odd. Otherwise, traverse the string from right to left to find the first odd digit. Once found, return the substring from the beginning up to that digit, excluding all digits after it. If no odd digit is found, return an empty string because no odd number can be formed.
 
 __Time:O(N) & Space:O(N)__ 
 

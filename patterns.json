@@ -1,5 +1,30 @@
 {
-  "patterns": {},
+  "patterns": {
+    "Greedy + Traversal": [
+      {
+        "topic": "Strings",
+        "file": "Greedy",
+        "id": "largest-odd-number-in-string",
+        "title": "Largest Odd Number in String"
+      }
+    ],
+    "Hashing": [
+      {
+        "topic": "Strings",
+        "file": "Hashing",
+        "id": "isomorphic-strings",
+        "title": "Isomorphic Strings"
+      }
+    ],
+    "Two Pointers": [
+      {
+        "topic": "Strings",
+        "file": "Two Pointers",
+        "id": "valid-palindrome",
+        "title": "Valid Palindrome"
+      }
+    ]
+  },
   "problems": [
     {
       "topic": "Arrays",
@@ -132,14 +157,18 @@
       "file": "Greedy",
       "id": "largest-odd-number-in-string",
       "title": "Largest Odd Number in String",
-      "patterns": []
+      "patterns": [
+        "Greedy + Traversal"
+      ]
     },
     {
       "topic": "Strings",
       "file": "Hashing",
       "id": "isomorphic-strings",
       "title": "Isomorphic Strings",
-      "patterns": []
+      "patterns": [
+        "Hashing"
+      ]
     },
     {
       "topic": "Strings",
@@ -160,7 +189,9 @@
       "file": "Two Pointers",
       "id": "valid-palindrome",
       "title": "Valid Palindrome",
-      "patterns": []
+      "patterns": [
+        "Two Pointers"
+      ]
     },
     {
       "topic": "Trees",
