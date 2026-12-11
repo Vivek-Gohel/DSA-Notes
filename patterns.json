@@ -6,9 +6,7 @@
         "file": "Easy",
         "id": "lower-bound",
         "title": "Lower Bound"
-      }
-    ],
-    "Prefix Sum + Hashing": [
+      },
       {
         "topic": "Arrays",
         "file": "Medium",
@@ -16,7 +14,7 @@
         "title": "Subarray Sum Equals K"
       }
     ],
-    "Prefix Sum + Hashing, Binary Search": [
+    "Prefix Sum + Hashing": [
       {
         "topic": "Arrays",
         "file": "Medium",
@@ -132,7 +130,7 @@
       "title": "Subarray Sum Equals K",
       "patterns": [
         "Prefix Sum + Hashing",
-        "Prefix Sum + Hashing, Binary Search"
+        "Binary Search"
       ]
     },
     {

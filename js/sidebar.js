@@ -80,12 +80,17 @@ const Sidebar = (() => {
             if (current) {
               const t = line.match(TAG_RE);
               if (t) {
-                const pat = t[1].trim();
-                if (pat && !current.patterns.includes(pat)) current.patterns.push(pat);
+                t[1]
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                  .forEach((pat) => {
+                    if (!current.patterns.includes(pat)) current.patterns.push(pat);
+                  });
               }
             }
           }
-        } catch {}
+        } catch { }
       })
     );
 
@@ -106,7 +111,7 @@ const Sidebar = (() => {
         const json = await res.json();
         if (json && json.patterns) return json;
       }
-    } catch {}
+    } catch { }
     return scanPatternsFallback(data);
   }
 

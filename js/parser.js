@@ -4,9 +4,9 @@
  * Turns raw Markdown into the Calm Blue + Pink Patterns UI:
  * # SECTION NAME            -> Section header + subtitle
  * ## [Title](url)           -> Problem card + dynamic platform button
- * __Bruteforce__            -> Orange flat callout (optional [Pattern])
- * __Better [Pattern]__      -> Calm Blue flat callout + pink # Pattern pill
- * __Optimal [Pattern]__     -> Green flat callout + pink # Pattern pill
+ * __Bruteforce__            -> Orange flat callout (optional [Pattern1, Pattern2])
+ * __Better [Pattern1, Pattern2]__ -> Calm Blue flat callout + pink # Pattern pills
+ * __Optimal [Pattern1, Pattern2]__ -> Green flat callout + pink # Pattern pills
  * __Mistakes__              -> Red flat callout
  * __Dry Run__ / __Pattern__ -> Purple flat callout
  * __Observation__/__Algorithm__ -> Still supported for older notes
@@ -109,16 +109,19 @@ const DSAParser = (() => {
     return pills;
   }
 
-  function renderCallout(kind, label, patternTag, bodyMd) {
-    const patternPill = patternTag
-      ? `<button class="pattern-pill-btn" type="button" data-pattern-jump="${escapeHtml(patternTag)}" title="Filter by ${escapeHtml(patternTag)}"># ${escapeHtml(patternTag)}</button>`
-      : "";
+  function renderCallout(kind, label, patternTags, bodyMd) {
+    const patternPills = (patternTags || [])
+      .map(
+        (tag) =>
+          `<button class="pattern-pill-btn" type="button" data-pattern-jump="${escapeHtml(tag)}" title="Filter by ${escapeHtml(tag)}"># ${escapeHtml(tag)}</button>`
+      )
+      .join("");
 
     return `
       <div class="callout callout-${kind}">
         <div class="callout-top">
           <span class="callout-label">${escapeHtml(label)}</span>
-          ${patternPill}
+          ${patternPills ? `<div class="pattern-pill-group">${patternPills}</div>` : ""}
         </div>
         <div class="callout-body">${renderInline(bodyMd)}</div>
       </div>`;
@@ -277,7 +280,12 @@ const DSAParser = (() => {
       if (labelMatch) {
         flushPlain();
         const rawLabel = labelMatch[1].trim();
-        const patternTag = labelMatch[2] ? labelMatch[2].trim() : "";
+        const patternTags = labelMatch[2]
+          ? labelMatch[2]
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+          : [];
         const kind = rawLabel.toLowerCase().replace(/\s+/g, "");
         const displayLabel = kind === "bruteforce" ? "Bruteforce" : rawLabel;
         const isApproach = kind === "bruteforce" || kind === "better" || kind === "optimal";
@@ -288,10 +296,10 @@ const DSAParser = (() => {
             html += `<div class="approach-sep"></div>`;
           }
           hasApproach = true;
-          if (patternTag && currentCardId) {
-            cardPatterns[currentCardId].add(patternTag);
+          if (patternTags.length && currentCardId) {
+            patternTags.forEach((tag) => cardPatterns[currentCardId].add(tag));
           }
-          html += `<div class="approach-block" data-pattern="${escapeHtml(patternTag)}">`;
+          html += `<div class="approach-block" data-patterns="${escapeHtml(patternTags.join("|"))}">`;
           inApproach = true;
         } else {
           closeApproach();
@@ -313,7 +321,7 @@ const DSAParser = (() => {
           bodyLines.push(l);
           i++;
         }
-        html += renderCallout(kind, displayLabel, patternTag, bodyLines.join("\n"));
+        html += renderCallout(kind, displayLabel, patternTags, bodyLines.join("\n"));
         continue;
       }
 

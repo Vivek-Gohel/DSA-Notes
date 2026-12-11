@@ -126,7 +126,6 @@
       document.getElementById("sidebar").classList.add("collapsed");
     }
 
-    // Fetch each needed markdown file once
     const uniqueFiles = new Map();
     entries.forEach((e) => uniqueFiles.set(`${e.topic}/${e.file}`, { topic: e.topic, file: e.file }));
 
@@ -141,7 +140,6 @@
       })
     );
 
-    // Extract matching problem cards across all topics
     const cards = [];
     entries.forEach((entry, idx) => {
       const key = `${entry.topic}/${entry.file}`;
@@ -159,10 +157,8 @@
       card.dataset.sourceTopic = entry.topic;
       card.dataset.sourceFile = entry.file;
 
-      // Resolve dry-run images against this problem's actual Notes/<Topic>/ folder
       processCardImages(card, entry.topic);
 
-      // Add clickable Topic origin button next to the problem title
       const head = card.querySelector(".problem-card-head");
       const titleEl = card.querySelector(".problem-title");
       if (head && titleEl) {
@@ -185,7 +181,6 @@
       cards.push({ card, entry, uniqueId });
     });
 
-    // Build Topic cross-filter chips
     const topics = [...new Set(cards.map((c) => c.entry.topic))].sort((a, b) => a.localeCompare(b));
     let selectedTopic = "ALL";
     let onlyMatching = false;
@@ -204,11 +199,11 @@
           <span class="filter-label">Filter by Topic:</span>
           <button class="filter-chip topic-chip active" type="button" data-topic-filter="ALL">All Topics (${cards.length})</button>
           ${topics
-            .map((tp) => {
-              const cnt = cards.filter((c) => c.entry.topic === tp).length;
-              return `<button class="filter-chip topic-chip" type="button" data-topic-filter="${escapeHtml(tp)}">${escapeHtml(tp)} (${cnt})</button>`;
-            })
-            .join("")}
+        .map((tp) => {
+          const cnt = cards.filter((c) => c.entry.topic === tp).length;
+          return `<button class="filter-chip topic-chip" type="button" data-topic-filter="${escapeHtml(tp)}">${escapeHtml(tp)} (${cnt})</button>`;
+        })
+        .join("")}
         </div>
         <label class="focus-toggle">
           <input type="checkbox" id="onlyMatchingChk" />
@@ -241,7 +236,8 @@
         const seps = [...card.querySelectorAll(".approach-sep")];
 
         blocks.forEach((block) => {
-          const isMatch = block.dataset.pattern === patternName;
+          const blockPats = (block.dataset.patterns || "").split("|").filter(Boolean);
+          const isMatch = blockPats.includes(patternName);
           if (onlyMatching) {
             block.classList.toggle("hidden", !isMatch);
             block.classList.remove("dimmed");
@@ -279,7 +275,6 @@
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
 
-  // Deep-link support: #pattern/Hashing OR #Topic/File
   function openFromHash() {
     const rawHash = location.hash.replace(/^#/, "");
     if (!rawHash) return;

@@ -61,9 +61,17 @@ function extractProblems(markdown, topic, file) {
     if (current) {
       const tagMatch = line.match(TAG_RE);
       if (tagMatch) {
-        const pat = tagMatch[1].trim();
-        if (pat && !current.patterns.includes(pat)) {
-          current.patterns.push(pat);
+        const tagMatch = line.match(TAG_RE);
+        if (tagMatch) {
+          const pats = tagMatch[1]
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          for (const pat of pats) {
+            if (!current.patterns.includes(pat)) {
+              current.patterns.push(pat);
+            }
+          }
         }
       }
     }
@@ -88,7 +96,7 @@ const topics = fs
   .filter((d) => d.isDirectory())
   .map((d) => d.name)
   .sort((a, b) => a.localeCompare(b));
-
+// Values up to mid are too small, so move to the right half.
 for (const topic of topics) {
   const topicPath = path.join(NOTES_DIR, topic);
   const files = fs

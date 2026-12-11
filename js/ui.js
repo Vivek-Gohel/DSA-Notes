@@ -1,113 +1,109 @@
 /**
  * ui.js
  * ---------------------------------------------------
- * Everything that isn't content: theme switching, sidebar
- * collapse, code copy buttons, table-of-contents generation
- * + scroll-spy, and previous/next note navigation.
+ * Handles theme toggling, sidebar toggle, code copy,
+ * dry-run image lightbox zoom, in-page pattern filtering,
+ * right-rail TOC highlight, and Prev / Next navigation.
  * ---------------------------------------------------
  */
 
 const UI = (() => {
-  const themeToggle = document.getElementById("themeToggle");
-  const sidebarToggle = document.getElementById("sidebarToggle");
-  const sidebar = document.getElementById("sidebar");
+  const noteView = document.getElementById("noteView");
   const tocRail = document.getElementById("tocRail");
   const tocList = document.getElementById("tocList");
-  const noteView = document.getElementById("noteView");
   const prevNextNav = document.getElementById("prevNextNav");
   const prevBtn = document.getElementById("prevNoteBtn");
   const nextBtn = document.getElementById("nextNoteBtn");
   const prevTitle = document.getElementById("prevNoteTitle");
   const nextTitle = document.getElementById("nextNoteTitle");
 
-  let scrollSpyObserver = null;
-
-  // ---------- Theme ----------
-  function initTheme() {
-    const saved = localStorageSafeGet("dsa-notes-theme");
-    const theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  // ---------- Theme (Dark / Light) ----------
+  function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("dsa-theme", theme);
+  }
 
-    themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorageSafeSet("dsa-notes-theme", next);
+  function initTheme() {
+    const saved = localStorage.getItem("dsa-theme") || "dark";
+    applyTheme(saved);
+
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
     });
   }
 
-  // In-memory fallback in case localStorage is unavailable (e.g. sandboxed preview)
-  const memoryStore = {};
-  function localStorageSafeGet(key) {
-    try { return window.localStorage.getItem(key); } catch { return memoryStore[key] || null; }
-  }
-  function localStorageSafeSet(key, val) {
-    try { window.localStorage.setItem(key, val); } catch { memoryStore[key] = val; }
-  }
-
-  // ---------- Sidebar collapse ----------
+  // ---------- Sidebar Collapse ----------
   function initSidebarToggle() {
-    sidebarToggle.addEventListener("click", () => {
-      sidebar.classList.toggle("collapsed");
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("sidebarToggle")?.addEventListener("click", () => {
+      sidebar?.classList.toggle("collapsed");
     });
-
-    // Auto-collapse on small screens by default
-    if (window.innerWidth <= 900) {
-      sidebar.classList.add("collapsed");
-    }
   }
 
-  // ---------- Copy buttons (event delegation, works for dynamically loaded notes) ----------
+  // ---------- Copy Code Buttons ----------
   function initCopyButtons() {
-    noteView.addEventListener("click", (e) => {
+    noteView.addEventListener("click", async (e) => {
       const btn = e.target.closest(".copy-btn");
       if (!btn) return;
       e.preventDefault();
       e.stopPropagation();
 
       const targetId = btn.dataset.copyTarget;
-      const codeEl = document.getElementById(targetId);
+      const codeEl = targetId
+        ? document.getElementById(targetId)
+        : btn.closest(".code-drawer")?.querySelector("code");
       if (!codeEl) return;
 
-      navigator.clipboard
-        .writeText(codeEl.textContent)
-        .then(() => {
-          btn.classList.add("copied");
-          btn.textContent = "Copied!";
-          setTimeout(() => {
-            btn.classList.remove("copied");
-            btn.textContent = "Copy";
-          }, 1400);
-        })
-        .catch(() => { });
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent);
+        btn.classList.add("copied");
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = "Copy";
+        }, 1400);
+      } catch { }
     });
   }
 
-  // ---------- Image Lightbox (click any dry-run image to zoom full-screen) ----------
+  // ---------- Full-Screen Image Lightbox Zoom ----------
   function initImageLightbox() {
-    const overlay = document.createElement("div");
-    overlay.className = "img-lightbox hidden";
-    overlay.innerHTML = `<img alt="Zoomed diagram" /><div class="img-lightbox-caption"></div>`;
-    document.body.appendChild(overlay);
-
-    const zoomImg = overlay.querySelector("img");
-    const zoomCap = overlay.querySelector(".img-lightbox-caption");
-
     noteView.addEventListener("click", (e) => {
-      const img = e.target.closest(".dryrun-img");
+      const img = e.target.closest("img.dryrun-img");
       if (!img) return;
-      zoomImg.src = img.src;
-      zoomCap.textContent = img.alt || "";
-      overlay.classList.remove("hidden");
-    });
 
-    overlay.addEventListener("click", () => overlay.classList.add("hidden"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") overlay.classList.add("hidden");
+      const overlay = document.createElement("div");
+      overlay.className = "img-lightbox";
+
+      const bigImg = document.createElement("img");
+      bigImg.src = img.src;
+      bigImg.alt = img.alt || "Dry-run diagram";
+      overlay.appendChild(bigImg);
+
+      if (img.alt && img.alt.trim()) {
+        const cap = document.createElement("div");
+        cap.className = "img-lightbox-caption";
+        cap.textContent = img.alt.trim();
+        overlay.appendChild(cap);
+      }
+
+      const closeBox = () => overlay.remove();
+      overlay.addEventListener("click", closeBox);
+
+      const onKey = (ev) => {
+        if (ev.key === "Escape") {
+          closeBox();
+          document.removeEventListener("keydown", onKey);
+        }
+      };
+      document.addEventListener("keydown", onKey);
+
+      document.body.appendChild(overlay);
     });
   }
 
-  // ---------- In-Page Pattern Filter (clicks on filter chips or # Pattern pills) ----------
+  // ---------- In-Page Pattern Filter & Pill Jump ----------
   function initPagePatternFilter() {
     function applyPatternFilter(selected) {
       const chips = noteView.querySelectorAll(".filter-chip[data-pattern-filter]");
@@ -121,7 +117,8 @@ const UI = (() => {
         card.classList.toggle("hidden", !matchCard);
 
         card.querySelectorAll(".approach-block").forEach((block) => {
-          const isMatch = selected === "ALL" || block.dataset.pattern === selected;
+          const blockPats = (block.dataset.patterns || "").split("|").filter(Boolean);
+          const isMatch = selected === "ALL" || blockPats.includes(selected);
           block.classList.toggle("dimmed", !isMatch);
         });
       });
@@ -141,58 +138,29 @@ const UI = (() => {
     });
   }
 
-  // ---------- Table of contents + scroll spy ----------
-  function buildTOC(toc) {
-    tocList.innerHTML = "";
-    if (scrollSpyObserver) scrollSpyObserver.disconnect();
-
-    if (!toc || toc.length === 0) {
+  // ---------- Right Rail TOC ----------
+  function buildTOC(items) {
+    if (!tocRail || !tocList) return;
+    if (!items || items.length === 0) {
       tocRail.classList.add("hidden");
+      tocList.innerHTML = "";
       return;
     }
 
     tocRail.classList.remove("hidden");
-
-    toc.forEach((item) => {
-      const link = document.createElement("a");
-      link.href = `#${item.id}`;
-      link.className = "toc-link" + (item.level === 2 ? " toc-sub" : "");
-      link.textContent = item.text;
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      tocList.appendChild(link);
-    });
-
-    // Scroll spy
-    const headingEls = toc
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
-
-    if (headingEls.length === 0) return;
-
-    scrollSpyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            tocList.querySelectorAll(".toc-link").forEach((el) => {
-              el.classList.toggle("active", el.getAttribute("href") === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
-    );
-
-    headingEls.forEach((el) => scrollSpyObserver.observe(el));
+    tocList.innerHTML = items
+      .map(
+        (it) =>
+          `<a class="toc-link${it.level === 2 ? " toc-sub" : ""}" href="#${encodeURIComponent(it.id)}">${escapeHtml(it.text)}</a>`
+      )
+      .join("");
   }
 
-  // ---------- Prev / Next ----------
+  // ---------- Prev / Next Footer Navigation ----------
   function updatePrevNext(topic, file, onNavigate) {
+    if (!prevNextNav) return;
     const flat = Sidebar.getFlatList();
-    const idx = flat.findIndex((n) => n.topic === topic && n.file === file);
+    const idx = flat.findIndex((x) => x.topic === topic && x.file === file);
 
     if (idx === -1) {
       prevNextNav.classList.add("hidden");
@@ -200,13 +168,12 @@ const UI = (() => {
     }
 
     prevNextNav.classList.remove("hidden");
-
     const prev = flat[idx - 1];
     const next = flat[idx + 1];
 
     if (prev) {
       prevBtn.classList.remove("hidden");
-      prevTitle.textContent = prev.file;
+      prevTitle.textContent = `${prev.topic} / ${prev.file}`;
       prevBtn.onclick = () => onNavigate(prev.topic, prev.file);
     } else {
       prevBtn.classList.add("hidden");
@@ -214,11 +181,19 @@ const UI = (() => {
 
     if (next) {
       nextBtn.classList.remove("hidden");
-      nextTitle.textContent = next.file;
+      nextTitle.textContent = `${next.topic} / ${next.file}`;
       nextBtn.onclick = () => onNavigate(next.topic, next.file);
     } else {
       nextBtn.classList.add("hidden");
     }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function init() {
