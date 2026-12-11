@@ -1,7 +1,7 @@
 /* =========================================================
    DSA NOTES — Calm Light Blue + Dracula Pink Patterns
-   Flat cards (zero gradients), Dark & Light modes, readable
-   typography, ligatures off, collapsible Code & Dry Run.
+   Wide reading view, sharper 8px problem cards, no bottom
+   Prev/Next bar, collapsible Code & Dry Run drawers.
    ========================================================= */
 
 :root {
@@ -93,9 +93,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --topbar-h: 56px;
-  --sidebar-w: 275px;
-  --toc-w: 225px;
-  --radius: 12px;
+  --sidebar-w: 235px;
+  --toc-w: 190px;
+  --radius: 10px;
   --radius-sm: 8px;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.34);
   --transition: 150ms ease;
@@ -319,7 +319,7 @@ button {
 .search-wrap {
   position: relative;
   flex: 1;
-  max-width: 460px;
+  max-width: 480px;
   margin: 0 auto;
 }
 
@@ -462,7 +462,7 @@ button {
 }
 
 .sidebar-content {
-  padding: 14px 10px 60px;
+  padding: 12px 9px 50px;
 }
 
 .sidebar-loading {
@@ -472,22 +472,22 @@ button {
 }
 
 .topic-group {
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .topic-header {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   width: 100%;
-  padding: 8px 9px;
+  padding: 7px 8px;
   border: none;
   background: none;
   color: var(--accent);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   border-radius: 7px;
   text-align: left;
@@ -514,7 +514,7 @@ button {
 .topic-count {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-faint);
 }
 
@@ -530,12 +530,12 @@ button {
 
 .file-link {
   display: block;
-  padding: 7px 11px 7px 24px;
+  padding: 6px 10px 6px 20px;
   margin: 2px 0;
   border: 1px solid transparent;
   border-radius: 7px;
   color: var(--text-dim);
-  font-size: 14.5px;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -554,15 +554,15 @@ button {
   font-weight: 600;
 }
 
-/* ---------------- Main Reading Column (Wide 1180px) ---------------- */
+/* ---------------- Main Reading Column (Full Wide View) ---------------- */
 .content {
   flex: 1;
   min-width: 0;
-  padding: 30px 28px 65px;
+  padding: 24px 16px 50px;
 }
 
 .note-view {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
   animation: fadeIn 180ms ease;
 }
@@ -629,7 +629,7 @@ button {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--text-faint);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .note-breadcrumb .crumb-current {
@@ -644,11 +644,11 @@ button {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
-  padding: 12px 15px;
+  margin-bottom: 20px;
+  padding: 11px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .filter-left {
@@ -699,8 +699,8 @@ button {
 
 /* Pattern Section Header */
 .pattern-header {
-  margin: 38px 0 18px;
-  padding-bottom: 12px;
+  margin: 34px 0 16px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: 76px;
 }
@@ -738,9 +738,9 @@ button {
 .problem-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px 26px;
-  margin: 18px 0 28px;
+  border-radius: 8px;
+  padding: 20px 20px;
+  margin: 16px 0 24px;
   box-shadow: var(--shadow);
   scroll-margin-top: 76px;
   transition: border-color var(--transition);
@@ -756,8 +756,8 @@ button {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1410,7 +1410,7 @@ button {
 .toc-rail {
   width: var(--toc-w);
   flex-shrink: 0;
-  padding: 30px 14px;
+  padding: 24px 10px;
   position: sticky;
   top: var(--topbar-h);
   height: calc(100vh - var(--topbar-h));
@@ -1419,7 +1419,7 @@ button {
 
 .toc-title {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-faint);
@@ -1434,8 +1434,8 @@ button {
 }
 
 .toc-link {
-  padding: 3px 0 3px 12px;
-  font-size: 13px;
+  padding: 3px 0 3px 10px;
+  font-size: 12.5px;
   color: var(--text-faint);
   border-left: 2px solid transparent;
   margin-left: -1px;
@@ -1443,8 +1443,8 @@ button {
 }
 
 .toc-link.toc-sub {
-  padding-left: 22px;
-  font-size: 12.5px;
+  padding-left: 18px;
+  font-size: 12px;
 }
 
 .toc-link:hover {
@@ -1455,51 +1455,6 @@ button {
 .toc-link.active {
   color: var(--accent);
   border-left-color: var(--accent);
-  font-weight: 600;
-}
-
-/* ---------------- Prev / Next ---------------- */
-.prev-next-nav {
-  margin: 0 auto;
-  max-width: 1180px;
-  padding: 0 28px 50px;
-  display: flex;
-  gap: 14px;
-}
-
-.pn-btn {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 13px 18px;
-  color: var(--text);
-  transition: border-color var(--transition);
-}
-
-.pn-btn:hover {
-  border-color: var(--accent);
-}
-
-.pn-next {
-  text-align: right;
-  align-items: flex-end;
-  margin-left: auto;
-}
-
-.pn-label {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-faint);
-  text-transform: uppercase;
-}
-
-.pn-title {
-  font-size: 15.5px;
   font-weight: 600;
 }
 
@@ -1514,7 +1469,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 4px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .mode-tab {
@@ -1522,15 +1477,15 @@ button {
   background: transparent;
   color: var(--text-dim);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 7px 8px;
+  padding: 6px 6px;
   border-radius: 6px;
   transition: all var(--transition);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .mode-tab:hover {
@@ -1549,8 +1504,8 @@ button {
 
 .tab-count {
   font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 1px 6px;
+  font-size: 10.5px;
+  padding: 1px 5px;
   border-radius: 99px;
   background: var(--surface-2);
   color: var(--text-faint);
@@ -1568,12 +1523,12 @@ button {
 
 .nav-section-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-faint);
-  padding: 4px 8px 8px;
+  padding: 4px 6px 8px;
 }
 
 .pattern-nav-btn {
@@ -1581,14 +1536,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 11px;
+  gap: 6px;
+  padding: 7px 9px;
   margin-bottom: 3px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
   color: var(--text-dim);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   text-align: left;
   transition: all var(--transition);
@@ -1609,22 +1564,22 @@ button {
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .nav-hash {
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--pattern-color);
 }
 
 .nav-count {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-faint);
   background: var(--surface-2);
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 99px;
   flex-shrink: 0;
 }
@@ -1655,8 +1610,8 @@ button {
 
 /* Pattern Collection Header */
 .view-header {
-  padding-bottom: 18px;
-  margin-bottom: 20px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1809,7 +1764,7 @@ button {
   }
 
   .content {
-    padding: 22px 16px 40px;
+    padding: 20px 14px 40px;
   }
 
   .search-wrap {
@@ -1818,15 +1773,5 @@ button {
 
   .brand-text {
     display: none;
-  }
-
-  .prev-next-nav {
-    padding: 0 16px 40px;
-    flex-direction: column;
-  }
-
-  .pn-next {
-    align-items: flex-start;
-    text-align: left;
   }
 }
