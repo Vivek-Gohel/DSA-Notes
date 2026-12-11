@@ -4,6 +4,10 @@
     "Medium"
   ],
   "Binary Search": [],
+  "Binary Search Trees": [],
+  "Binary Trees": [
+    "Traversals"
+  ],
   "Bit Manipulation": [],
   "DP": [
     "1D"
@@ -12,7 +16,7 @@
     "BFS",
     "DFS"
   ],
-  "Greedy Algorithms": [],
+  "Greedy ": [],
   "Heaps": [],
   "Maths": [
     "Digit Extraction & Manipulation",
@@ -23,7 +27,7 @@
   "Recursion": [
     "Basic Problems"
   ],
-  "Stack and Queues": [],
+  "Stack & Queues": [],
   "STL | Patterns | Sorting | Complexity": [
     "C++ STL",
     "Patterns & Important Stuff",
@@ -34,13 +38,7 @@
     "Easy",
     "Medium"
   ],
-  "Trees": [
-    "Traversals"
-  ],
   "Tries": [],
-  "Two Pointers": [
-    "Extra Problems"
-  ],
   "Z-CP": [
     "Binary Exponentiation",
     "Bit Manipulation",

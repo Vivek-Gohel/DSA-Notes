@@ -136,6 +136,27 @@
       ]
     },
     {
+      "topic": "Binary Trees",
+      "file": "Traversals",
+      "id": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "patterns": []
+    },
+    {
+      "topic": "Binary Trees",
+      "file": "Traversals",
+      "id": "binary-tree-level-order-traversal",
+      "title": "Binary Tree Level Order Traversal",
+      "patterns": []
+    },
+    {
+      "topic": "Binary Trees",
+      "file": "Traversals",
+      "id": "minimum-depth-of-binary-tree",
+      "title": "Minimum Depth of Binary Tree",
+      "patterns": []
+    },
+    {
       "topic": "DP",
       "file": "1D",
       "id": "climbing-stairs",
@@ -247,41 +268,6 @@
         "Hashing + Maxheap",
         "Hashing"
       ]
-    },
-    {
-      "topic": "Trees",
-      "file": "Traversals",
-      "id": "maximum-depth-of-binary-tree",
-      "title": "Maximum Depth of Binary Tree",
-      "patterns": []
-    },
-    {
-      "topic": "Trees",
-      "file": "Traversals",
-      "id": "binary-tree-level-order-traversal",
-      "title": "Binary Tree Level Order Traversal",
-      "patterns": []
-    },
-    {
-      "topic": "Trees",
-      "file": "Traversals",
-      "id": "minimum-depth-of-binary-tree",
-      "title": "Minimum Depth of Binary Tree",
-      "patterns": []
-    },
-    {
-      "topic": "Two Pointers",
-      "file": "Extra Problems",
-      "id": "second-highest-occurring-element-in-an-array",
-      "title": "Second Highest Occurring Element in an Array",
-      "patterns": []
-    },
-    {
-      "topic": "Two Pointers",
-      "file": "Extra Problems",
-      "id": "remove-duplicates-from-sorted-array",
-      "title": "Remove Duplicates from Sorted Array",
-      "patterns": []
     }
   ]
 }
