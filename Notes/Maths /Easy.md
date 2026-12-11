@@ -35,7 +35,7 @@ int reverseDigit(int number)
 	while (number > 0)
 	{
 	    int lastDigit = number % 10;
-	    rev = rev * 10 + digit;
+	    rev = rev * 10 + lastDigit;
 	    number /= 10;
 	}
 	return rev;

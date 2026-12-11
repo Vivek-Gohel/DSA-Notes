@@ -235,7 +235,7 @@ const DSAParser = (() => {
       }
 
       // H2 problem: ## [Title](url)
-      const problemMatch = line.match(/^##\s+\[(.+?)\]\((.+?)\)\s*$/);
+      const problemMatch = line.match(/^##\s+\[(.+?)\]\(([^)]*)\)\s*$/);
       if (problemMatch) {
         flushPlain();
         closeProblemCard();
