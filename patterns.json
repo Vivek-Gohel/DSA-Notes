@@ -136,41 +136,6 @@
       ]
     },
     {
-      "topic": "Arrays",
-      "file": "Two Pointers",
-      "id": "remove-duplicates-from-sorted-array",
-      "title": "Remove Duplicates from Sorted Array",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Two Pointers",
-      "id": "highest-occurring-element-in-an-array",
-      "title": "Highest Occurring Element in an Array",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Two Pointers",
-      "id": "two-sum",
-      "title": "Two Sum",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Two Pointers",
-      "id": "second-highest-occurring-element-in-an-array",
-      "title": "Second Highest Occurring Element in an Array",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Two Pointers",
-      "id": "remove-duplicates-from-sorted-array",
-      "title": "Remove Duplicates from Sorted Array",
-      "patterns": []
-    },
-    {
       "topic": "DP",
       "file": "1D",
       "id": "climbing-stairs",
