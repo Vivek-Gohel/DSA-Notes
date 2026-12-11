@@ -214,8 +214,6 @@ public:
 
 ---
 
-# OPPOSITE ENDS
-
 ## [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/description/)
 
 __Bruteforce__ Create a new string by traversing the original string and keeping only alphanumeric characters, converting all uppercase letters to lowercase. Create another string by copying the cleaned string and reversing it. Finally, compare both strings; if they are equal, return true because the original string is a palindrome, otherwise return false.
