@@ -33,6 +33,7 @@ const Sidebar = (() => {
     "Stack & Queues",
     "Binary Trees",
     "Binary Search Trees",
+    "Heaps",
     "Graphs",
     "DP",
     "Tries",
