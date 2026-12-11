@@ -1,10 +1,10 @@
 ## [Valid Anagram](https://leetcode.com/problems/valid-anagram/description/)
 
-__Brute Algorithm__ First, check whether both strings have the same length; otherwise, return false. Sort both strings so that all characters appear in the same order. If the sorted strings are equal, both strings contain exactly the same characters with the same frequencies, so return true; otherwise, return false.
+__Bruteforce__ First, check whether both strings have the same length; otherwise, return false. Sort both strings so that all characters appear in the same order. If the sorted strings are equal, both strings contain exactly the same characters with the same frequencies, so return true; otherwise, return false.
 
 __Time:O(N log N) & Space:O(1)__ 
 
-__Optimal Algorithm__ First, check whether both strings have the same length; otherwise, return false. Create a frequency array of size 26 to count the occurrences of each lowercase letter in the first string. Then, traverse the second string and decrease the frequency of each character in the same array. Finally, check whether all 26 positions contain zero. If they do, both strings have the same characters with the same frequencies, so return true; otherwise, return false.
+__Optimal__ First, check whether both strings have the same length; otherwise, return false. Create a frequency array of size 26 to count the occurrences of each lowercase letter in the first string. Then, traverse the second string and decrease the frequency of each character in the same array. Finally, check whether all 26 positions contain zero. If they do, both strings have the same characters with the same frequencies, so return true; otherwise, return false.
 
 __Time:O(N) & Space:O(1)__ 
 
@@ -48,7 +48,7 @@ public:
 
 ## [Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/description/)
 
-__Better Algorithm__ First, use an unordered map to count the frequency of each character in the string. Insert each character and its frequency into a max heap, where the character with the highest frequency stays at the top. Then, repeatedly extract the character with the highest frequency and append it to the answer string as many times as its frequency. Continue until the heap is empty and return the sorted string.
+__Better__ First, use an unordered map to count the frequency of each character in the string. Insert each character and its frequency into a max heap, where the character with the highest frequency stays at the top. Then, repeatedly extract the character with the highest frequency and append it to the answer string as many times as its frequency. Continue until the heap is empty and return the sorted string.
 
 __Time:O(N + k log k) & Space:O(N + k)__ 
 
@@ -82,7 +82,7 @@ public:
 };
 ```
 
-__Optimal Algorithm__ BUCKET SORT, use an unordered map to count the frequency of each character in the string. Create a bucket array of size n + 1, where each index represents a frequency. Place each character into the bucket corresponding to its frequency. Then, traverse the buckets from the highest frequency (n) down to 1 and append each character the required number of times to the answer string. Finally, return the sorted string.
+__Optimal__ BUCKET SORT, use an unordered map to count the frequency of each character in the string. Create a bucket array of size n + 1, where each index represents a frequency. Place each character into the bucket corresponding to its frequency. Then, traverse the buckets from the highest frequency (n) down to 1 and append each character the required number of times to the answer string. Finally, return the sorted string.
 
 __Time:O(N) & Space:O(N)__ 
 
@@ -103,6 +103,7 @@ public:
             char ch = p.first;
             int count = p.second;
             box[count].push_back(ch);
+            count != 10;
         }
 
         string ans = "";
