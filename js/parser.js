@@ -2,16 +2,17 @@
  * parser.js
  * ---------------------------------------------------
  * Turns raw Markdown into the Calm Blue + Pink Patterns UI:
- * # SECTION NAME            -> Section header + subtitle
- * ## [Title](url)           -> Problem card + dynamic platform button
- * __Bruteforce__            -> Orange flat callout (optional [Pattern1, Pattern2])
- * __Better [Pattern1, Pattern2]__ -> Calm Blue flat callout + pink # Pattern pills
+ * # SECTION NAME                   -> Section header + subtitle
+ * ## [Title](url)                  -> Problem card + dynamic platform button
+ * __Bruteforce__                   -> Orange flat callout (optional [Pattern1, Pattern2])
+ * __Better [Pattern1, Pattern2]__  -> Calm Blue flat callout + pink # Pattern pills
  * __Optimal [Pattern1, Pattern2]__ -> Green flat callout + pink # Pattern pills
- * __Mistakes__              -> Red flat callout
- * __Dry Run__ / __Pattern__ -> Purple flat callout
- * __Observation__/__Algorithm__ -> Still supported for older notes
- * __Time:... & Space:...__  -> Inline pills right under each approach
- * ```lang ... ```           -> Collapsible code drawer
+ * __Mistakes__                     -> Red flat callout
+ * __Dry Run__                      -> Collapsible purple dropdown (closed by default)
+ * __Pattern__                      -> Purple flat callout
+ * __Observation__/__Algorithm__    -> Still supported for older notes
+ * __Time:... & Space:...__         -> Inline pills right under each approach
+ * ```lang ... ```                  -> Collapsible code drawer (closed by default)
  * ---------------------------------------------------
  */
 
@@ -79,7 +80,7 @@ const DSAParser = (() => {
     }
 
     return `
-      <details class="code-drawer" open>
+      <details class="code-drawer">
         <summary>
           <span class="code-drawer-left">
             <span class="drawer-chevron">▶</span>
@@ -110,6 +111,20 @@ const DSAParser = (() => {
   }
 
   function renderCallout(kind, label, patternTags, bodyMd) {
+    if (kind === "dryrun") {
+      return `
+        <details class="dryrun-drawer">
+          <summary>
+            <span class="dryrun-drawer-left">
+              <span class="drawer-chevron">▶</span>
+              <span class="callout-label">${escapeHtml(label)}</span>
+            </span>
+            <span class="dryrun-hint">Click to view</span>
+          </summary>
+          <div class="dryrun-drawer-body callout-body">${renderInline(bodyMd)}</div>
+        </details>`;
+    }
+
     const patternPills = (patternTags || [])
       .map(
         (tag) =>

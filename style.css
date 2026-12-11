@@ -1,7 +1,7 @@
 /* =========================================================
    DSA NOTES — Calm Light Blue + Dracula Pink Patterns
-   Flat cards (zero gradients), Dark & Light modes, slightly
-   larger readable typography, ligatures off, & image zoom.
+   Flat cards (zero gradients), Dark & Light modes, readable
+   typography, ligatures off, collapsible Code & Dry Run.
    ========================================================= */
 
 :root {
@@ -956,6 +956,13 @@ button {
   background: currentColor;
 }
 
+.pattern-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .pattern-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -1065,6 +1072,66 @@ button {
   background: var(--border);
   margin: 22px 0 18px;
   opacity: 0.7;
+}
+
+/* ---------------- Collapsible Dry Run Drawer ---------------- */
+.dryrun-drawer {
+  margin: 12px 0;
+  border: 1px solid var(--dryrun-border);
+  border-left: 4px solid var(--dryrun);
+  border-radius: var(--radius-sm);
+  background: var(--dryrun-bg);
+  overflow: hidden;
+}
+
+.dryrun-drawer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dryrun-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.dryrun-drawer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dryrun-drawer .drawer-chevron {
+  font-size: 11px;
+  color: var(--dryrun);
+  transition: transform var(--transition);
+}
+
+.dryrun-drawer[open] .drawer-chevron {
+  transform: rotate(90deg);
+}
+
+.dryrun-drawer .callout-label {
+  color: var(--dryrun);
+  background: var(--dryrun-pill-bg);
+}
+
+.dryrun-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.dryrun-drawer[open] .dryrun-hint {
+  display: none;
+}
+
+.dryrun-drawer-body {
+  padding: 10px 16px 16px;
+  border-top: 1px solid var(--dryrun-border);
 }
 
 /* ---------------- Inline Complexity Pills ---------------- */

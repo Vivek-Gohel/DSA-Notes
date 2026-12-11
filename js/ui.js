@@ -3,7 +3,7 @@
  * ---------------------------------------------------
  * Handles theme toggling, sidebar toggle, code copy,
  * dry-run image lightbox zoom, in-page pattern filtering,
- * right-rail TOC highlight, and Prev / Next navigation.
+ * right-rail TOC scroll tracking, and Prev / Next navigation.
  * ---------------------------------------------------
  */
 
@@ -16,6 +16,9 @@ const UI = (() => {
   const nextBtn = document.getElementById("nextNoteBtn");
   const prevTitle = document.getElementById("prevNoteTitle");
   const nextTitle = document.getElementById("nextNoteTitle");
+
+  let currentTocItems = [];
+  let scrollTicking = false;
 
   // ---------- Theme (Dark / Light) ----------
   function applyTheme(theme) {
@@ -63,7 +66,7 @@ const UI = (() => {
           btn.classList.remove("copied");
           btn.textContent = "Copy";
         }, 1400);
-      } catch { }
+      } catch {}
     });
   }
 
@@ -122,6 +125,8 @@ const UI = (() => {
           block.classList.toggle("dimmed", !isMatch);
         });
       });
+
+      updateActiveTOC();
     }
 
     noteView.addEventListener("click", (e) => {
@@ -138,22 +143,77 @@ const UI = (() => {
     });
   }
 
-  // ---------- Right Rail TOC ----------
+  // ---------- Right Rail TOC + Scroll Tracking ----------
+  function updateActiveTOC() {
+    if (!tocList || currentTocItems.length === 0) return;
+
+    const visible = [];
+    for (const item of currentTocItems) {
+      const el = document.getElementById(item.id);
+      if (el && !el.classList.contains("hidden") && el.offsetParent !== null) {
+        visible.push({ id: item.id, el });
+      }
+    }
+
+    if (visible.length === 0) return;
+
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 16;
+
+    let activeId = visible[0].id;
+    if (atBottom) {
+      activeId = visible[visible.length - 1].id;
+    } else {
+      for (const entry of visible) {
+        if (entry.el.getBoundingClientRect().top <= 120) {
+          activeId = entry.id;
+        }
+      }
+    }
+
+    tocList.querySelectorAll(".toc-link").forEach((link) => {
+      const isMatch = link.dataset.tocId === activeId;
+      const wasActive = link.classList.contains("active");
+      link.classList.toggle("active", isMatch);
+      if (isMatch && !wasActive) {
+        link.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+
+  function initScrollSpy() {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          updateActiveTOC();
+          scrollTicking = false;
+        });
+      },
+      { passive: true }
+    );
+  }
+
   function buildTOC(items) {
+    currentTocItems = items || [];
     if (!tocRail || !tocList) return;
-    if (!items || items.length === 0) {
+    if (currentTocItems.length === 0) {
       tocRail.classList.add("hidden");
       tocList.innerHTML = "";
       return;
     }
 
     tocRail.classList.remove("hidden");
-    tocList.innerHTML = items
+    tocList.innerHTML = currentTocItems
       .map(
         (it) =>
-          `<a class="toc-link${it.level === 2 ? " toc-sub" : ""}" href="#${encodeURIComponent(it.id)}">${escapeHtml(it.text)}</a>`
+          `<a class="toc-link${it.level === 2 ? " toc-sub" : ""}" data-toc-id="${escapeHtml(it.id)}" href="#${encodeURIComponent(it.id)}">${escapeHtml(it.text)}</a>`
       )
       .join("");
+
+    updateActiveTOC();
   }
 
   // ---------- Prev / Next Footer Navigation ----------
@@ -202,6 +262,7 @@ const UI = (() => {
     initCopyButtons();
     initImageLightbox();
     initPagePatternFilter();
+    initScrollSpy();
   }
 
   return { init, buildTOC, updatePrevNext };
