@@ -1,9 +1,33 @@
 {
   "patterns": {
+    "Frequency Count": [
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "valid-anagram",
+        "title": "Valid Anagram"
+      }
+    ],
+    "Hashing + Maxheap": [
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "sort-characters-by-frequency",
+        "title": "Sort Characters By Frequency"
+      }
+    ],
+    "Hashing + BUCKET SORT": [
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "sort-characters-by-frequency",
+        "title": "Sort Characters By Frequency"
+      }
+    ],
     "Greedy + Traversal": [
       {
         "topic": "Strings",
-        "file": "Greedy",
+        "file": "Easy",
         "id": "largest-odd-number-in-string",
         "title": "Largest Odd Number in String"
       }
@@ -11,15 +35,31 @@
     "Hashing": [
       {
         "topic": "Strings",
-        "file": "Hashing",
+        "file": "Easy",
         "id": "isomorphic-strings",
         "title": "Isomorphic Strings"
+      }
+    ],
+    "Prefix + String Comparison": [
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "longest-common-prefix",
+        "title": "Longest Common Prefix"
+      }
+    ],
+    "String Matching": [
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "rotate-string",
+        "title": "Rotate String"
       }
     ],
     "Two Pointers": [
       {
         "topic": "Strings",
-        "file": "Two Pointers",
+        "file": "Easy",
         "id": "valid-palindrome",
         "title": "Valid Palindrome"
       }
@@ -140,21 +180,26 @@
     },
     {
       "topic": "Strings",
-      "file": "Frequency Counting",
+      "file": "Easy",
       "id": "valid-anagram",
       "title": "Valid Anagram",
-      "patterns": []
+      "patterns": [
+        "Frequency Count"
+      ]
     },
     {
       "topic": "Strings",
-      "file": "Frequency Counting",
+      "file": "Easy",
       "id": "sort-characters-by-frequency",
       "title": "Sort Characters By Frequency",
-      "patterns": []
+      "patterns": [
+        "Hashing + Maxheap",
+        "Hashing + BUCKET SORT"
+      ]
     },
     {
       "topic": "Strings",
-      "file": "Greedy",
+      "file": "Easy",
       "id": "largest-odd-number-in-string",
       "title": "Largest Odd Number in String",
       "patterns": [
@@ -163,7 +208,7 @@
     },
     {
       "topic": "Strings",
-      "file": "Hashing",
+      "file": "Easy",
       "id": "isomorphic-strings",
       "title": "Isomorphic Strings",
       "patterns": [
@@ -172,21 +217,25 @@
     },
     {
       "topic": "Strings",
-      "file": "Matching",
+      "file": "Easy",
       "id": "longest-common-prefix",
       "title": "Longest Common Prefix",
-      "patterns": []
+      "patterns": [
+        "Prefix + String Comparison"
+      ]
     },
     {
       "topic": "Strings",
-      "file": "Matching",
+      "file": "Easy",
       "id": "rotate-string",
       "title": "Rotate String",
-      "patterns": []
+      "patterns": [
+        "String Matching"
+      ]
     },
     {
       "topic": "Strings",
-      "file": "Two Pointers",
+      "file": "Easy",
       "id": "valid-palindrome",
       "title": "Valid Palindrome",
       "patterns": [
