@@ -82,7 +82,7 @@ public:
 };
 ```
 
-__Optimal [Hashing + BUCKET SORT]__ Use an unordered map to count the frequency of each character in the string. Create a bucket array of size n + 1, where each index represents a frequency. Place each character into the bucket corresponding to its frequency. Then, traverse the buckets from the highest frequency (n) down to 1 and append each character the required number of times to the answer string. Finally, return the sorted string.
+__Optimal [Hashing]__ **BUCKET SORT** Use an unordered map to count the frequency of each character in the string. Create a bucket array of size n + 1, where each index represents a frequency. Place each character into the bucket corresponding to its frequency. Then, traverse the buckets from the highest frequency (n) down to 1 and append each character the required number of times to the answer string. Finally, return the sorted string.
 
 __Time:O(N) & Space:O(N)__ 
 
