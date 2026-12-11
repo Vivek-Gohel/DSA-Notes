@@ -1,3 +1,177 @@
+## [Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/highest-occurring-element-in-an-array)
+
+__Bruteforce__ For each element in the array, count how many times it appears by comparing it with every other element. Keep track of the element with the highest frequency, and if multiple elements have the same frequency, choose the smallest one. Finally, return the element with the highest frequency.
+
+__Time:O(N^2) & Space:O(1)__ 
+
+__Dry Run__
+![](countFreq1.png)
+
+```cpp
+int solve(int *arr, int n)
+{
+    int maxFreq = 0;
+    int ans = arr[0];
+
+    for (int i=0; i < n ; i++)
+    {
+        int currentFreq = 0;
+        for(int j=0; j < n ; j++)
+        {
+            if(arr[j] == arr[i])
+                currentFreq++;
+        }
+
+        if(currentFreq > maxFreq || (currentFreq == maxFreq && arr[i] < ans))
+        {            
+            ans = arr[i];            
+            maxFreq = currentFreq;
+        }
+
+    }
+
+    return ans;
+}
+```
+
+__Optimal [Hashing]__ Use an unordered map to store the frequency of each element while traversing the array. For every element, increase its frequency and update the answer if it has a higher frequency or if it has the same frequency but a smaller value. Finally, return the element with the highest frequency.
+
+__Time:O(N) & Space:O(N)__ 
+
+__Dry Run__
+![](hashingCountFreq.png)
+
+```cpp
+int solve(vector<int>& arr) {
+
+    unordered_map<int, int> frequency;
+    int answer = arr[0];
+    int maxFrequency = 0;
+
+    for (int value : arr) 
+    {
+        int currentFrequency = ++frequency[value];
+
+        if (currentFrequency > maxFrequency || (currentFrequency == maxFrequency && value < answer)) 
+        {
+            maxFrequency = currentFrequency;
+            answer = value;
+        }
+    }
+
+    return answer;
+}
+```
+
+---
+
+## [Second Highest Occurring Element in an Array](https://takeuforward.org/practice/dsa/second-highest-occurring-element)
+
+__Bruteforce__ For every element, use a nested loop to count its total occurrences in the array. If its frequency is greater than the current highest frequency, move the previous highest-frequency element to second place and update the highest-frequency element. Otherwise, if its frequency is smaller than the highest frequency but greater than the second-highest frequency, update the second-highest element. If two elements have the same frequency, choose the smaller element. Finally, return the element with the second-highest frequency.
+
+__Time:O(N^2) & Space:O(1)__ 
+
+__Dry Run__
+![](countFreq3.png)
+
+```cpp
+int solve(vector<int>& arr) 
+{
+    int firstHighestFrequency = 0;
+    int secondHighestFrequency = 0;
+    int firstHighestElement = -1;
+    int secondHighestElement = -1;
+
+    for (int i = 0; i < arr.size(); i++)
+    {
+        int currentFrequency = 0;
+
+        for (int j = 0; j < arr.size(); j++)
+        {
+            if (arr[j] == arr[i])
+                currentFrequency++;
+        }
+
+        int currentElement = arr[i];
+
+        if(currentFrequency > firstHighestFrequency)
+        {
+            secondHighestFrequency = firstHighestFrequency;
+            secondHighestElement = firstHighestElement;
+            firstHighestFrequency = currentFrequency;
+            firstHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == firstHighestFrequency && currentElement < firstHighestElement)
+            firstHighestElement = currentElement;
+
+        if(currentFrequency < firstHighestFrequency && currentFrequency > secondHighestFrequency)
+        {
+            secondHighestFrequency = currentFrequency;
+            secondHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == secondHighestFrequency && currentElement < secondHighestElement)
+            secondHighestElement = currentElement;
+    }
+    return secondHighestElement;
+}
+
+```
+
+__Optimal [Hashing]__ Use an unordered map to count the frequency of each distinct element in the array. Traverse the map and maintain the elements with the highest and second-highest frequencies, updating them whenever a higher frequency or a smaller element with the same frequency is found. Finally, return the element with the second-highest frequency.
+
+__Time:O(N) & Space:O(N)__ 
+
+__Dry Run__
+![](hashingCountFreq2.png)
+
+```cpp
+int solve(vector<int>& arr) 
+{
+    int firstHighestFrequency = 0;
+    int secondHighestFrequency = 0;
+    int firstHighestElement = -1;
+    int secondHighestElement = -1;
+
+    unordered_map<int, int> frequency;
+    for (int value : arr) 
+    {
+        frequency[value]++;
+    }
+
+    for (auto entry : frequency) 
+    {
+        int currentElement = entry.first;
+        int currentFrequency = entry.second;
+
+        if(currentFrequency > firstHighestFrequency)
+        {
+            secondHighestFrequency = firstHighestFrequency;
+            secondHighestElement = firstHighestElement;
+            firstHighestFrequency = currentFrequency;
+            firstHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == firstHighestFrequency && currentElement < firstHighestElement)
+            firstHighestElement = currentElement;
+
+        if(currentFrequency < firstHighestFrequency && currentFrequency > secondHighestFrequency)
+        {
+            secondHighestFrequency = currentFrequency;
+            secondHighestElement = currentElement;
+        }
+
+        else if(currentFrequency == secondHighestFrequency && currentElement < secondHighestElement)
+            secondHighestElement = currentElement;
+    }
+
+    return secondHighestElement;
+}
+```
+
+---
+
 ## [Lower Bound](https://takeuforward.org/practice/dsa/lower-bound-)
 
 __Bruteforce__ **Nested Loops:** Start from index 0 and check each element one by one. If the current element is greater than or equal to X, return that index immediately because it is the first valid lower bound position. If no such element is found after scanning the whole array, return the length of the array.

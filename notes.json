@@ -2,7 +2,6 @@
   "Arrays": [
     "Easy",
     "Frequency Counting",
-    "Hashing",
     "Medium",
     "Two Pointers"
   ],
@@ -35,12 +34,7 @@
   ],
   "Strings": [
     "Easy",
-    "Frequency Counting",
-    "Greedy",
-    "Hashing",
-    "Matching",
-    "Medium",
-    "Two Pointers"
+    "Medium"
   ],
   "Trees": [
     "Traversals"

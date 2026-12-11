@@ -1,5 +1,31 @@
 {
   "patterns": {
+    "Hashing": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "highest-occurring-element-in-an-array",
+        "title": "Highest Occurring Element in an Array"
+      },
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "second-highest-occurring-element-in-an-array",
+        "title": "Second Highest Occurring Element in an Array"
+      },
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "isomorphic-strings",
+        "title": "Isomorphic Strings"
+      },
+      {
+        "topic": "Strings",
+        "file": "Medium",
+        "id": "sort-characters-by-frequency",
+        "title": "Sort Characters By Frequency"
+      }
+    ],
     "Binary Search": [
       {
         "topic": "Arrays",
@@ -28,28 +54,6 @@
         "file": "Easy",
         "id": "valid-anagram",
         "title": "Valid Anagram"
-      }
-    ],
-    "Hashing + Maxheap": [
-      {
-        "topic": "Strings",
-        "file": "Easy",
-        "id": "sort-characters-by-frequency",
-        "title": "Sort Characters By Frequency"
-      }
-    ],
-    "Hashing": [
-      {
-        "topic": "Strings",
-        "file": "Easy",
-        "id": "sort-characters-by-frequency",
-        "title": "Sort Characters By Frequency"
-      },
-      {
-        "topic": "Strings",
-        "file": "Easy",
-        "id": "isomorphic-strings",
-        "title": "Isomorphic Strings"
       }
     ],
     "Greedy + Traversal": [
@@ -83,9 +87,35 @@
         "id": "valid-palindrome",
         "title": "Valid Palindrome"
       }
+    ],
+    "Hashing + Maxheap": [
+      {
+        "topic": "Strings",
+        "file": "Medium",
+        "id": "sort-characters-by-frequency",
+        "title": "Sort Characters By Frequency"
+      }
     ]
   },
   "problems": [
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "highest-occurring-element-in-an-array",
+      "title": "Highest Occurring Element in an Array",
+      "patterns": [
+        "Hashing"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "second-highest-occurring-element-in-an-array",
+      "title": "Second Highest Occurring Element in an Array",
+      "patterns": [
+        "Hashing"
+      ]
+    },
     {
       "topic": "Arrays",
       "file": "Easy",
@@ -94,34 +124,6 @@
       "patterns": [
         "Binary Search"
       ]
-    },
-    {
-      "topic": "Arrays",
-      "file": "Frequency Counting",
-      "id": "highest-occurring-element-in-an-array",
-      "title": "Highest Occurring Element in an Array",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Frequency Counting",
-      "id": "second-highest-occurring-element-in-an-array",
-      "title": "Second Highest Occurring Element in an Array",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Hashing",
-      "id": "highest-occurring-element-in-an-array",
-      "title": "Highest Occurring Element in an Array",
-      "patterns": []
-    },
-    {
-      "topic": "Arrays",
-      "file": "Hashing",
-      "id": "second-highest-occurring-element-in-an-array",
-      "title": "Second Highest Occurring Element in an Array",
-      "patterns": []
     },
     {
       "topic": "Arrays",
@@ -229,16 +231,6 @@
     {
       "topic": "Strings",
       "file": "Easy",
-      "id": "sort-characters-by-frequency",
-      "title": "Sort Characters By Frequency",
-      "patterns": [
-        "Hashing + Maxheap",
-        "Hashing"
-      ]
-    },
-    {
-      "topic": "Strings",
-      "file": "Easy",
       "id": "largest-odd-number-in-string",
       "title": "Largest Odd Number in String",
       "patterns": [
@@ -279,6 +271,16 @@
       "title": "Valid Palindrome",
       "patterns": [
         "Two Pointers"
+      ]
+    },
+    {
+      "topic": "Strings",
+      "file": "Medium",
+      "id": "sort-characters-by-frequency",
+      "title": "Sort Characters By Frequency",
+      "patterns": [
+        "Hashing + Maxheap",
+        "Hashing"
       ]
     },
     {
