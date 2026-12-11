@@ -152,7 +152,7 @@ const Sidebar = (() => {
         const files = notesData[topic];
         const group = document.createElement("div");
         group.className = "topic-group";
-        if (idx === 0 || topic === activeTopic) group.classList.add("open");
+        if (idx === -1 || topic === activeTopic) group.classList.add("open");
 
         const header = document.createElement("button");
         header.className = "topic-header";
