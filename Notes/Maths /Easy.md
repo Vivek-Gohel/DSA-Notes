@@ -1,4 +1,4 @@
-## Count Digits
+## [Count Digits]
 
 __Optimal__ **DIGIT EXTRACTION** Initialize a counter to 0. Repeatedly extract the last digit using n % 10 and increment the counter. Remove the last digit using n /= 10 and continue until n becomes 0. Finally, return the counter.
 
