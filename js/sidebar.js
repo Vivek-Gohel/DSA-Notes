@@ -37,6 +37,7 @@ const Sidebar = (() => {
     "Graphs",
     "DP",
     "Tries",
+    "STL | Patterns | Sorting | Complexity",
   ];
 
   function sortTopics(data) {
