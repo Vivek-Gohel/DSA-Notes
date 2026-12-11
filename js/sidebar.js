@@ -16,9 +16,38 @@ const Sidebar = (() => {
   let activeTopic = null;
   let activeFile = null;
   let activePattern = null;
-
   let onSelectCallback = null;
   let onSelectPatternCallback = null;
+
+  // Put your exact folder names from Notes/ in the order you want
+  const TOPIC_ORDER = [
+    "Maths",
+    "Arrays",
+    "Strings",
+    "Binary Search",
+    "Recursion",
+    "Linked List",
+    "Bit Manipulation",
+    "Greedy",
+    "Stack",
+    "Queue",
+    "Binary Trees",
+    "Binary Search Trees",
+    "Graphs",
+    "DP",
+    "Tries"
+  ];
+
+  function sortTopics(data) {
+    return Object.keys(data).sort((a, b) => {
+      const ia = TOPIC_ORDER.indexOf(a);
+      const ib = TOPIC_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+  }
 
   function escapeHtml(str) {
     return String(str)
