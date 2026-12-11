@@ -1,5 +1,21 @@
 {
   "patterns": {
+    "Prefix Sum + Hashing": [
+      {
+        "topic": "Arrays",
+        "file": "Medium",
+        "id": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K"
+      }
+    ],
+    "Prefix Sum + Hashing, Binary Search": [
+      {
+        "topic": "Arrays",
+        "file": "Medium",
+        "id": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K"
+      }
+    ],
     "Frequency Count": [
       {
         "topic": "Strings",
@@ -93,6 +109,16 @@
       "id": "second-highest-occurring-element-in-an-array",
       "title": "Second Highest Occurring Element in an Array",
       "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Medium",
+      "id": "subarray-sum-equals-k",
+      "title": "Subarray Sum Equals K",
+      "patterns": [
+        "Prefix Sum + Hashing",
+        "Prefix Sum + Hashing, Binary Search"
+      ]
     },
     {
       "topic": "Arrays",
