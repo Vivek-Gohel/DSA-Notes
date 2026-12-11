@@ -1,4 +1,4 @@
-## [Count Digits]
+## [Count Digits]()
 
 __Optimal__ **DIGIT EXTRACTION** Initialize a counter to 0. Repeatedly extract the last digit using n % 10 and increment the counter. Remove the last digit using n /= 10 and continue until n becomes 0. Finally, return the counter.
 
@@ -22,7 +22,7 @@ public:
 
 ---
 
-## [Reverse a Number]
+## [Reverse a Number]()
 
 __Optimal__ **DIGIT EXTRACTION** Initialize rev to 0. Repeatedly extract the last digit using number % 10 and append it to the reversed number by multiplying rev by 10 and adding the extracted digit. Remove the last digit from the original number using number /= 10 and continue until number becomes 0. Finally, return rev.
 
@@ -44,7 +44,7 @@ int reverseDigit(int number)
 
 ---
 
-## [Finding all Divisors]
+## [Finding all Divisors]()
 
 __Bruteforce__ Check every number from `1` to `N` . If `N % i == 0`, then `i` is a divisor
 
@@ -75,14 +75,14 @@ vector<int> getDivisors(int N)
 
 ---
 
-## [Check Prime Number] 
+## [Check Prime Number]()
 __Optimal__ Count the number of divisors. If the total number of divisors is exactly 2, then the number is prime else not.
 
 __Time:O(√N) & Space:O(1)__
 
 ---
 
-## [Find GCD of two numbers]
+## [Find GCD of two numbers]()
 
 __Bruteforce__ Check every number from 1 to the smaller of the two given numbers and find the largest number that divides both numbers completely. Store and return the largest common divisor found.
 
