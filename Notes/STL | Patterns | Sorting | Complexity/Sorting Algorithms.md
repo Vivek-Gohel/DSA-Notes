@@ -1,4 +1,4 @@
-# Selection Sort
+## Selection Sort
 
 __Algorithm__ Traverse the array and find the smallest element in the unsorted portion. Swap it with the first element of the unsorted portion to place it in its correct position. Repeat this process until the entire array is sorted.
 
@@ -32,7 +32,7 @@ __Time:O(N^2) & Space:O(1)__
 
 ---
 
-# Insertion Sort
+## Insertion Sort
 
 __Algorithm__ Traverse the array from left to right, assuming the previous portion is already sorted. Compare the current element with the elements before it and swap it backwards until it reaches its correct position. Repeat this process until the entire array is sorted.
 
@@ -65,7 +65,7 @@ __Time:O(N^2) & Space:O(1)__
 
 ---
 
-# Bubble Sort
+## Bubble Sort
 
 __Algorithm__ Traverse the array repeatedly and compare each pair of adjacent elements. If the current element is greater than the next element, swap them so that the larger element moves towards the end. Repeat this process until the entire array is sorted.
 
@@ -98,7 +98,7 @@ __Time:O(N^2) & Space:O(1)__
 
 ---
 
-# Merge Sort
+## Merge Sort
 
 __Algorithm__ Find the middle of the array and recursively divide it into two halves until each half contains only one element. Then merge the two halves by comparing the elements from both halves and placing the smaller element first in a temporary array. If any elements remain in either half, add them to the temporary array. Finally, copy the merged elements back into their original positions in the array and repeat this process until the entire array is sorted.
 
@@ -164,7 +164,7 @@ __Time:O(N Log N) & Space:O(N)__
 
 ---
 
-# Quick Sort
+## Quick Sort
 
 __Algorithm__ Choose the first element as the pivot and use two pointers, one starting from the left and the other from the right. Move the left pointer until an element greater than the pivot is found, and move the right pointer until an element smaller than or equal to the pivot is found. If the pointers have not crossed, swap those elements; once they cross, swap the pivot with the element at the right pointer to place it in its correct sorted position. Finally, recursively apply the same process to the left and right subarrays until the entire array is sorted.
 
