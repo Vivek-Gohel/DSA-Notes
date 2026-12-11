@@ -738,8 +738,8 @@ button {
 .problem-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 20px;
+  border-radius: 10px;
+  padding: 24px 26px;
   margin: 18px 0 28px;
   box-shadow: var(--shadow);
   scroll-margin-top: 76px;
