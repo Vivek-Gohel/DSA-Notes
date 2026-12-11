@@ -1,34 +1,38 @@
 /**
  * parser.js
  * ---------------------------------------------------
- * Turns raw Markdown into the site's Hybrid UI:
- * # PATTERN NAME           -> Pattern header + subtitle
- * ## [Title](url)          -> Problem card + header pills
- * __Observation__          -> Blue left-accent callout
- * __Algorithm__            -> Green left-accent callout
- * __Mistakes__             -> Red left-accent callout
- * __Pattern__ / __Dry Run__ -> Violet left-accent callout
- * __Time:... & Space:...__ -> Lifted into problem header pills
- * ```lang ... ```          -> Collapsible code drawer
+ * Turns raw Markdown into the site's Vibrant Dracula UI:
+ * # PATTERN NAME            -> Pattern header + subtitle
+ * ## [Title](url)           -> Problem card + dynamic platform button
+ * __Bruteforce__            -> Orange flat callout (also accepts __Brute Force__)
+ * __Better__                -> Cyan/Blue flat callout
+ * __Optimal__               -> Green flat callout
+ * __Mistakes__              -> Red flat callout
+ * __Dry Run__ / __Pattern__ -> Purple flat callout
+ * __Observation__/__Algorithm__ -> Still supported for older notes
+ * __Time:... & Space:...__  -> Inline pills right under each approach
+ * ```lang ... ```           -> Collapsible code drawer
  * ---------------------------------------------------
  */
 
 const DSAParser = (() => {
   const PLATFORMS = [
-    { match: /leetcode\.com/i, name: "LeetCode", class: "platform-leetcode" },
-    { match: /geeksforgeeks\.org/i, name: "GFG", class: "platform-gfg" },
-    { match: /codeforces\.com/i, name: "Codeforces", class: "platform-codeforces" },
-    { match: /codechef\.com/i, name: "CodeChef", class: "platform-codechef" },
-    { match: /atcoder\.jp/i, name: "AtCoder", class: "platform-atcoder" },
-    { match: /takeuforward\.org/i, name: "takeUforward", class: "platform-tuf" },
-    { match: /cses\.fi/i, name: "CSES", class: "platform-cses" },
+    { match: /leetcode\.com/i, name: "LeetCode", btnClass: "btn-leetcode" },
+    { match: /geeksforgeeks\.org/i, name: "GFG", btnClass: "btn-gfg" },
+    { match: /codeforces\.com/i, name: "Codeforces", btnClass: "btn-codeforces" },
+    { match: /codechef\.com/i, name: "CodeChef", btnClass: "btn-codechef" },
+    { match: /atcoder\.jp/i, name: "AtCoder", btnClass: "btn-atcoder" },
+    { match: /cses\.fi/i, name: "CSES", btnClass: "btn-cses" },
   ];
+
+  const LABEL_REGEX = /^__\s*(Brute\s*Force|Better|Optimal|Observation|Algorithm|Mistakes|Pattern|Dry\s*Run)\s*__\s*(.*)$/i;
+  const STOP_REGEX = /^__\s*(Brute\s*Force|Better|Optimal|Observation|Algorithm|Mistakes|Pattern|Dry\s*Run|Time\s*:)/i;
 
   function detectPlatform(url) {
     for (const p of PLATFORMS) {
       if (p.match.test(url)) return p;
     }
-    return { name: "External", class: "platform-external" };
+    return { name: "Open Problem", btnClass: "btn-external" };
   }
 
   function escapeHtml(str) {
@@ -118,9 +122,7 @@ const DSAParser = (() => {
 
     let plainBuffer = [];
     let inProblemCard = false;
-    let cardCounter = 0;
-    let currentCardId = null;
-    const cardComplexity = {};
+    let hasApproach = false;
 
     function flushPlain() {
       if (plainBuffer.length) {
@@ -133,7 +135,7 @@ const DSAParser = (() => {
       if (inProblemCard) {
         html += `</div>`;
         inProblemCard = false;
-        currentCardId = null;
+        hasApproach = false;
       }
     }
 
@@ -193,24 +195,18 @@ const DSAParser = (() => {
         const url = problemMatch[2].trim();
         const platform = detectPlatform(url);
         const id = slugify(title);
-        currentCardId = "card-" + (++cardCounter);
         toc.push({ id, text: title, level: 2 });
 
         html += `<div class="problem-card" id="${id}">
           <div class="problem-card-head">
-            <div class="problem-title-group">
-              <h3 class="problem-title">${escapeHtml(title)}</h3>
-              <div class="badge-row">
-                <span class="platform-badge ${platform.class}">${escapeHtml(platform.name)}</span>
-                <!--COMPLEXITY_${currentCardId}-->
-              </div>
-            </div>
-            <a class="open-problem-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
-              Open Problem
+            <h3 class="problem-title">${escapeHtml(title)}</h3>
+            <a class="open-problem-btn ${platform.btnClass}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(platform.name)}
               <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
           </div>`;
         inProblemCard = true;
+        hasApproach = false;
         i++;
         continue;
       }
@@ -228,43 +224,38 @@ const DSAParser = (() => {
         continue;
       }
 
-      // Complexity line: __Time:O(N) & Space:O(1)__ (also allows trailing notes)
-
-      // Complexity line
-      const complexityMatch = line.match(
-        /^__\s*(Time\s*:\s*.*?Space\s*:\s*.*?)\s*__(.*)$/i
-      );
-
+      // Complexity line: __Time:O(N) & Space:O(1)__ (stays inline under its approach)
+      const complexityMatch = line.match(/^__\s*(Time\s*:.*?Space\s*:.*?)\s*__(.*)$/i);
       if (complexityMatch) {
         flushPlain();
-
         const pills = buildComplexityPills(complexityMatch[1]);
-
-        const extraNote = complexityMatch[2]
-          ? complexityMatch[2].trim()
-          : "";
-
-        // Always render complexity at its original position.
-        // Never move it into the problem card header.
+        const extraNote = complexityMatch[2] ? complexityMatch[2].trim() : "";
         if (pills) {
-          html += `<div class="badge-row" style="margin:10px 0">${pills}</div>`;
+          html += `<div class="complexity-row">${pills}</div>`;
         }
-
         if (extraNote) {
-          html += `<p style="font-size:13px;color:var(--text-dim);margin:6px 0">${escapeHtml(extraNote)}</p>`;
+          html += `<p class="complexity-note">${escapeHtml(extraNote)}</p>`;
         }
-
         i++;
         continue;
       }
 
-
-      // Labeled section: __Observation__, __Algorithm__, __Mistakes__, __Pattern__, __Dry Run__
-      const labelMatch = line.match(/^__\s*(Observation|Algorithm|Mistakes|Pattern|Dry\s*Run)\s*__\s*(.*)$/i);
+      // Labeled section: Bruteforce, Better, Optimal, Mistakes, Dry Run, Pattern (+ legacy Obs/Alg)
+      const labelMatch = line.match(LABEL_REGEX);
       if (labelMatch) {
         flushPlain();
-        const label = labelMatch[1].trim();
-        const kind = label.toLowerCase().replace(/\s+/g, "");
+        const rawLabel = labelMatch[1].trim();
+        const kind = rawLabel.toLowerCase().replace(/\s+/g, "");
+        const displayLabel = kind === "bruteforce" ? "Bruteforce" : rawLabel;
+
+        // Auto-add a subtle divider between multiple approaches in the same problem card
+        if (inProblemCard && (kind === "bruteforce" || kind === "better" || kind === "optimal")) {
+          if (hasApproach) {
+            html += `<div class="approach-sep"></div>`;
+          }
+          hasApproach = true;
+        }
+
         const bodyLines = [labelMatch[2]];
         i++;
         while (i < lines.length) {
@@ -272,7 +263,7 @@ const DSAParser = (() => {
           if (
             /^#{1,2}\s+/.test(l) ||
             /^```/.test(l) ||
-            /^__\s*(Observation|Algorithm|Mistakes|Pattern|Dry\s*Run|Time\s*:)/i.test(l) ||
+            STOP_REGEX.test(l) ||
             /^---\s*$/.test(l) ||
             /^>\s?/.test(l)
           ) {
@@ -281,7 +272,7 @@ const DSAParser = (() => {
           bodyLines.push(l);
           i++;
         }
-        html += renderCallout(kind, label, bodyLines.join("\n"));
+        html += renderCallout(kind, displayLabel, bodyLines.join("\n"));
         continue;
       }
 
@@ -299,9 +290,6 @@ const DSAParser = (() => {
 
     flushPlain();
     closeProblemCard();
-
-    // Inject lifted Time/Space pills into each problem card's header
-    html = html.replace(/<!--COMPLEXITY_(card-\d+)-->/g, (_, cid) => cardComplexity[cid] || "");
 
     return { html, toc };
   }
