@@ -39,7 +39,7 @@ __Optimal [Hashing]__ Use an unordered map to store the frequency of each elemen
 __Time:O(N) & Space:O(N)__ 
 
 __Dry Run__
-![](hashingCountFreq.png)
+![](images/hashingCountFreq.png)
 
 ```cpp
 int solve(vector<int>& arr) {
