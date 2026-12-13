@@ -5,7 +5,7 @@ __Bruteforce__ For each element in the array, count how many times it appears by
 __Time:O(N^2) & Space:O(1)__ 
 
 __Dry Run__
-![](countFreq1.png)
+![](images/countFreq1.png)
 
 ```cpp
 int solve(int *arr, int n)
