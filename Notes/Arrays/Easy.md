@@ -119,7 +119,7 @@ int solve(vector<int>& arr)
 
 ```
 
-__Optimal [Hashing]__ Use an unordered map to count the frequency of each distinct element in the array. Traverse the map and maintain the elements with the highest and second-highest frequencies, updating them whenever a higher frequency or a smaller element with the same frequency is found. Finally, return the element with the second-highest frequency.
+__Optimal [Hashing]__ First, use an unordered map to count the frequency of each element in the array. Traverse the map and maintain the elements with the highest and second-highest frequencies along with their frequency counts. If a higher frequency is found, move the previous highest element to the second-highest position. If frequencies are equal, choose the smaller element. Apply the same smaller-element rule when updating the second-highest element. Finally, return the second-highest frequency element.
 
 __Time:O(N) & Space:O(N)__ 
 
