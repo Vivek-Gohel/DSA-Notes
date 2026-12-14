@@ -92,8 +92,8 @@
       {
         "topic": "Arrays",
         "file": "Easy",
-        "id": "intersection-of-two-sorted-arrays",
-        "title": "Intersection of Two Sorted Arrays"
+        "id": "majority-element",
+        "title": "Majority Element"
       }
     ],
     "Binary Search": [
@@ -239,7 +239,15 @@
       "id": "intersection-of-two-sorted-arrays",
       "title": "Intersection of Two Sorted Arrays",
       "patterns": [
-        "Two Pointers",
+        "Two Pointers"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "majority-element",
+      "title": "Majority Element",
+      "patterns": [
         "Boyer-Moore Voting Algorithm"
       ]
     },

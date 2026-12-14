@@ -639,14 +639,40 @@ class Solution {
 
 ---
 
+## [Majority Element](https://leetcode.com/problems/majority-element/description/)
+
 __Better__ First, use an unordered map to count how many times each element appears in the array. Then, traverse the map and maintain maxFreq to track the highest frequency found so far. Whenever an element has a frequency greater than maxFreq, update maxFreq and store that element in ans. Finally, return ans, which is the element appearing most frequently.
 
 __Time:O(N) & Space:O(N)__
 
-__Optimal [Boyer-Moore Voting Algorithm]__ 
+__Optimal [Boyer-Moore Voting Algorithm]__ Initialize candidate and balance to 0. Traverse the array and whenever balance becomes 0, choose the current element as the new candidate. If the current element matches the candidate, increase balance by 1; otherwise, decrease it by 1. This cancels out different elements against each other, allowing the majority element (which appears more than n/2 times) to remain as the final candidate. Finally, return the candidate.
 
 __Time:O(N) & Space:O(1)__
 
+```cpp
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+        
+        int candidate = 0;
+        int balance = 0;
+
+        for(int i=0;i<nums.size();i++)
+        {
+            if(balance == 0)
+                candidate = nums[i];
+
+            if(nums[i] == candidate)
+                balance++;
+            
+            else
+                balance--;
+        }
+
+        return candidate;
+    }
+};
+```
 
 ---
 
