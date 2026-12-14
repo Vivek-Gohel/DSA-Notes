@@ -178,7 +178,7 @@ __Bruteforce__ **Nested Loops:** Initialize maxCnt to 0 to store the maximum con
 
 __Time:O(N^2) & Space:O(1)__
 
-__Optimal [Array Traversal]__ **Consecutive Counting** Initialize currentCount and maxCount to 0. Traverse the array and increment currentCount whenever the current element is 1, updating maxCount with the maximum of both counts. If the current element is not 1, reset currentCount to 0 because the consecutive sequence is broken. Finally, return maxCount.
+__Optimal [Array Traversal]__ **CONSECUTIVE COUNTING** Initialize currentCount and maxCount to 0. Traverse the array and increment currentCount whenever the current element is 1, updating maxCount with the maximum of both counts. If the current element is not 1, reset currentCount to 0 because the consecutive sequence is broken. Finally, return maxCount.
 
 __Time:O(N) & Space:O(1)__
 
