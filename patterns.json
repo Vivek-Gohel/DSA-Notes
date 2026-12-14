@@ -34,6 +34,14 @@
         "title": "Max Consecutive Ones"
       }
     ],
+    "REVERSAL ALGORITHM": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "rotate-array",
+        "title": "Rotate Array"
+      }
+    ],
     "Binary Search": [
       {
         "topic": "Arrays",
@@ -131,6 +139,15 @@
       "title": "Max Consecutive Ones",
       "patterns": [
         "Consecutive Counting"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "rotate-array",
+      "title": "Rotate Array",
+      "patterns": [
+        "REVERSAL ALGORITHM"
       ]
     },
     {

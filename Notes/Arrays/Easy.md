@@ -208,9 +208,55 @@ public:
 
 ---
 
-## []()
+## [Rotate Array](https://leetcode.com/problems/rotate-array/description/)
 
+__Bruteforce__ First, calculate k % n to handle cases where k is greater than the array size. Create a temporary vector and copy the last k elements of the original array into it. Then, copy the remaining first n-k elements after them. Finally, copy all elements from the temporary vector back into the original array to complete the right rotation
 
+__Time:O(N) & Space:O(N)__
+
+```cpp
+class Solution {
+public:
+    void rotate(vector<int>& nums, int k) {
+
+        int n = nums.size();
+
+        /*
+        k = k % n removes unnecessary full rotations because rotating an array n times brings it back to its original position. If n = 5 and k = 7, then k % n = 2. So, rotating 7 times is the same as rotating 2 times.
+        */
+        k = k % n;
+
+        vector<int> rotated;
+
+        for(int i = n-k; i < n; i++)
+            rotated.emplace_back(nums[i]);
+
+        for(int i = 0; i < n-k; i++)
+            rotated.emplace_back(nums[i]);
+
+        for(int i = 0; i < n; i++)
+            nums[i] = rotated[i];
+    }
+};
+```
+
+__Optimal [REVERSAL ALGORITHM]__ First, calculate k % n to handle cases where k is greater than the array size. Find the split position using n - k. Reverse the first n-k elements, then reverse the last k elements. Finally, reverse the entire array to get the right-rotated result without using an extra array.
+
+__Time:O(N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    void rotate(vector<int>& nums, int k) {
+        k = k % n;
+        int n = nums.size();
+        int split = n - k;
+        reverse(nums.begin(), nums.begin() + split);
+        reverse(nums.begin() + split, nums.end());
+        reverse(nums.begin(), nums.end());
+    }
+};
+```
 
 ---
 
