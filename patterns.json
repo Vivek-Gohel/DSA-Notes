@@ -70,8 +70,8 @@
       {
         "topic": "Arrays",
         "file": "Easy",
-        "id": "union-of-2-sorted-arrays",
-        "title": "Union of 2 Sorted Arrays"
+        "id": "intersection-of-two-sorted-arrays",
+        "title": "Intersection of Two Sorted Arrays"
       },
       {
         "topic": "Strings",
@@ -228,8 +228,8 @@
     {
       "topic": "Arrays",
       "file": "Easy",
-      "id": "union-of-2-sorted-arrays",
-      "title": "Union of 2 Sorted Arrays",
+      "id": "intersection-of-two-sorted-arrays",
+      "title": "Intersection of Two Sorted Arrays",
       "patterns": [
         "Two Pointers"
       ]

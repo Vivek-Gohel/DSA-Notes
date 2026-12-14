@@ -599,11 +599,11 @@ class Solution {
 
 ---
 
-## [Union of 2 Sorted Arrays](https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1)
+## [Intersection of Two Sorted Arrays](https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-arrays-with-duplicate-elements/1)
 
 __Optimal [Two Pointers]__ **PARALLEL SCANNING** Since both arrays are sorted, use two pointers i and j, starting at index 0 of each array. Compare a[i] and b[j]. If a[i] is smaller, move i forward because that element cannot match the current element in b. If b[j] is smaller, move j forward for the same reason. If both elements are equal, add the element to the answer only if it is not already present, then move both pointers forward. Continue until either array finishes and return the answer.
 
-__Time:O(N+M) & Space:O(N)__
+__Time:O(N+M) & Space:O(K)__
 
 ```cpp
 class Solution {
