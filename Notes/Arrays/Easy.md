@@ -178,7 +178,7 @@ __Bruteforce__ **Nested Loops:** Initialize maxCnt to 0 to store the maximum con
 
 __Time:O(N^2) & Space:O(1)__
 
-__Optimal [Consecutive Counting]__ Initialize currentCount and maxCount to 0. Traverse the array and increment currentCount whenever the current element is 1, updating maxCount with the maximum of both counts. If the current element is not 1, reset currentCount to 0 because the consecutive sequence is broken. Finally, return maxCount.
+__Optimal [Array Traversal]__ **Consecutive Counting** Initialize currentCount and maxCount to 0. Traverse the array and increment currentCount whenever the current element is 1, updating maxCount with the maximum of both counts. If the current element is not 1, reset currentCount to 0 because the consecutive sequence is broken. Finally, return maxCount.
 
 __Time:O(N) & Space:O(1)__
 
@@ -240,7 +240,7 @@ public:
 };
 ```
 
-__Optimal [REVERSAL ALGORITHM]__ First, calculate k % n to handle cases where k is greater than the array size. Find the split position using n - k. Reverse the first n-k elements, then reverse the last k elements. Finally, reverse the entire array to get the right-rotated result without using an extra array.
+__Optimal [Array Reversal]__ **REVERSAL ALGORITHM – IN-PLACE ROTATION** First, calculate k % n to handle cases where k is greater than the array size. Find the split position using n - k. Reverse the first n-k elements, then reverse the last k elements. Finally, reverse the entire array to get the right-rotated result without using an extra array.
 
 __Time:O(N) & Space:O(1)__
 

@@ -26,7 +26,7 @@
         "title": "Sort Characters By Frequency"
       }
     ],
-    "Consecutive Counting": [
+    "Array Traversal": [
       {
         "topic": "Arrays",
         "file": "Easy",
@@ -34,7 +34,7 @@
         "title": "Max Consecutive Ones"
       }
     ],
-    "REVERSAL ALGORITHM": [
+    "Array Reversal": [
       {
         "topic": "Arrays",
         "file": "Easy",
@@ -138,7 +138,7 @@
       "id": "max-consecutive-ones",
       "title": "Max Consecutive Ones",
       "patterns": [
-        "Consecutive Counting"
+        "Array Traversal"
       ]
     },
     {
@@ -147,7 +147,7 @@
       "id": "rotate-array",
       "title": "Rotate Array",
       "patterns": [
-        "REVERSAL ALGORITHM"
+        "Array Reversal"
       ]
     },
     {
