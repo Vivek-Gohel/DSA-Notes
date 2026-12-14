@@ -599,7 +599,43 @@ class Solution {
 
 ---
 
-## []()
+## [Union of 2 Sorted Arrays](https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1)
+
+__Optimal [Two Pointers]__ **PARALLEL SCANNING** Since both arrays are sorted, use two pointers i and j, starting at index 0 of each array. Compare a[i] and b[j]. If a[i] is smaller, move i forward because that element cannot match the current element in b. If b[j] is smaller, move j forward for the same reason. If both elements are equal, add the element to the answer only if it is not already present, then move both pointers forward. Continue until either array finishes and return the answer.
+
+__Time:O(N+M) & Space:O(N)__
+
+```cpp
+class Solution {
+  public:
+    vector<int> intersection(vector<int>& a, vector<int>& b) {
+        
+        int i=0;
+        int j=0;
+        vector<int>ans;
+        
+        while( i < a.size() && j < b.size())
+        {
+            if(a[i] < b[j])
+                i++;
+            
+            else if(b[j] < a[i])
+                j++;
+            
+            else
+            {
+                if(ans.empty() || ans.back() != a[i])
+                    ans.emplace_back(a[i]);
+                
+                i++;
+                j++;
+            }
+        }
+        
+        return ans;
+    }
+};
+```
 
 ---
 

@@ -68,6 +68,12 @@
         "title": "Union of 2 Sorted Arrays"
       },
       {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "union-of-2-sorted-arrays",
+        "title": "Union of 2 Sorted Arrays"
+      },
+      {
         "topic": "Strings",
         "file": "Easy",
         "id": "valid-palindrome",
@@ -208,6 +214,15 @@
       "patterns": [
         "Hashing",
         "Mathematical"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "union-of-2-sorted-arrays",
+      "title": "Union of 2 Sorted Arrays",
+      "patterns": [
+        "Two Pointers"
       ]
     },
     {
