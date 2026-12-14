@@ -266,7 +266,7 @@ __Bruteforce__ Create a temporary vector and traverse the original array, storin
 
 __Time:O(N) & Space:O(N)__
 
-__Optimal [Two Pointers]__ **Same Direction** Initialize both slow and fast pointers at index 0. Move fast through the array and whenever a non-zero element is found, place it at the slow position and increment slow. This moves all non-zero elements to the beginning while maintaining their original order. After the traversal, fill all remaining positions from slow to the end with 0.
+__Optimal [Two Pointers]__ **SAME DIRECTION** Initialize both slow and fast pointers at index 0. Move fast through the array and whenever a non-zero element is found, place it at the slow position and increment slow. This moves all non-zero elements to the beginning while maintaining their original order. After the traversal, fill all remaining positions from slow to the end with 0.
 
 __Time:O(N) & Space:O(1)__
 
@@ -321,7 +321,7 @@ public:
 };
 ```
 
-__Optimal [Two Pointers]__ **Same Direction** Initialize slow at index 0 to track the position of the last unique element and fast at index 1 to check the remaining elements. Since the array is sorted, duplicates will be next to each other. Whenever nums[fast] is different from nums[slow], increment slow and place the new unique element at that position. Continue until fast reaches the end, then return slow + 1 as the number of unique elements. 
+__Optimal [Two Pointers]__ **SAME DIRECTION** Initialize slow at index 0 to track the position of the last unique element and fast at index 1 to check the remaining elements. Since the array is sorted, duplicates will be next to each other. Whenever nums[fast] is different from nums[slow], increment slow and place the new unique element at that position. Continue until fast reaches the end, then return slow + 1 as the number of unique elements. 
 
 __Time:O(N) & Space:O(1)__
 
@@ -362,7 +362,7 @@ public:
 
 ## [Lower Bound](https://takeuforward.org/practice/dsa/lower-bound-)
 
-__Bruteforce__ **Nested Loops:** Start from index 0 and check each element one by one. If the current element is greater than or equal to X, return that index immediately because it is the first valid lower bound position. If no such element is found after scanning the whole array, return the length of the array.
+__Bruteforce__ Start from index 0 and check each element one by one. If the current element is greater than or equal to X, return that index immediately because it is the first valid lower bound position. If no such element is found after scanning the whole array, return the length of the array.
 
 __Time:O(N) & Space:O(1)__
 
