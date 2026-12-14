@@ -172,6 +172,60 @@ int solve(vector<int>& arr)
 
 ---
 
+## [Max Consecutive Ones](https://leetcode.com/problems/max-consecutive-ones/)
+
+__Bruteforce__ **Nested Loops:** Initialize maxCnt to 0 to store the maximum consecutive ones found. Use an outer loop to start checking from every index in the array when resetting currentCnt to 0 each time. From that starting index, use an inner loop to count consecutive 1s until a 0 is encountered, then stop checking that sequence. Update maxCnt if the current count is greater than the previous maximum. Finally, return maxCnt.
+
+__Time:O(N^2) & Space:O(1)__
+
+__Optimal [Consecutive Counting]__ Initialize currentCount and maxCount to 0. Traverse the array and increment currentCount whenever the current element is 1, updating maxCount with the maximum of both counts. If the current element is not 1, reset currentCount to 0 because the consecutive sequence is broken. Finally, return maxCount.
+
+__Time:O(N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    int findMaxConsecutiveOnes(vector<int>& nums) {
+        
+        int currentCount = 0;
+        int maxCount = 0;
+        for (int num : nums) 
+        {
+            if (num == 1) 
+            {
+                currentCount++;
+                maxCount = max(maxCount, currentCount);
+            }
+
+            else 
+                currentCount = 0;
+        }
+ 
+        return maxCount;
+    }
+};
+```
+
+---
+
+## []()
+
+
+
+---
+
+## []()
+
+
+
+---
+
+## []()
+
+
+
+---
+
 ## [Lower Bound](https://takeuforward.org/practice/dsa/lower-bound-)
 
 __Bruteforce__ **Nested Loops:** Start from index 0 and check each element one by one. If the current element is greater than or equal to X, return that index immediately because it is the first valid lower bound position. If no such element is found after scanning the whole array, return the length of the array.

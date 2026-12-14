@@ -26,6 +26,14 @@
         "title": "Sort Characters By Frequency"
       }
     ],
+    "Consecutive Counting": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "max-consecutive-ones",
+        "title": "Max Consecutive Ones"
+      }
+    ],
     "Binary Search": [
       {
         "topic": "Arrays",
@@ -114,6 +122,15 @@
       "title": "Second Highest Occurring Element in an Array",
       "patterns": [
         "Hashing"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "max-consecutive-ones",
+      "title": "Max Consecutive Ones",
+      "patterns": [
+        "Consecutive Counting"
       ]
     },
     {
