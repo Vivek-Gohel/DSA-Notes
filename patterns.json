@@ -42,6 +42,26 @@
         "title": "Rotate Array"
       }
     ],
+    "Two Pointers": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "move-zeroes",
+        "title": "Move Zeroes"
+      },
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "remove-duplicates-from-sorted-array",
+        "title": "Remove Duplicates from Sorted Array"
+      },
+      {
+        "topic": "Strings",
+        "file": "Easy",
+        "id": "valid-palindrome",
+        "title": "Valid Palindrome"
+      }
+    ],
     "Binary Search": [
       {
         "topic": "Arrays",
@@ -96,14 +116,6 @@
         "title": "Rotate String"
       }
     ],
-    "Two Pointers": [
-      {
-        "topic": "Strings",
-        "file": "Easy",
-        "id": "valid-palindrome",
-        "title": "Valid Palindrome"
-      }
-    ],
     "Hashing + Maxheap": [
       {
         "topic": "Strings",
@@ -148,6 +160,24 @@
       "title": "Rotate Array",
       "patterns": [
         "Array Reversal"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "move-zeroes",
+      "title": "Move Zeroes",
+      "patterns": [
+        "Two Pointers"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "remove-duplicates-from-sorted-array",
+      "title": "Remove Duplicates from Sorted Array",
+      "patterns": [
+        "Two Pointers"
       ]
     },
     {

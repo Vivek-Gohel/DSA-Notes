@@ -260,15 +260,103 @@ public:
 
 ---
 
-## []()
+## [Move Zeroes](https://leetcode.com/problems/move-zeroes/description/)
 
+__Bruteforce__ Create a temporary vector and traverse the original array, storing only the non-zero elements in it while maintaining their original order. Then, append zeros to the temporary vector until its size matches the original array. Finally, copy all elements from the temporary vector back into the original array.
 
+__Time:O(N) & Space:O(N)__
+
+__Optimal [Two Pointers]__ **Same Direction** Initialize both slow and fast pointers at index 0. Move fast through the array and whenever a non-zero element is found, place it at the slow position and increment slow. This moves all non-zero elements to the beginning while maintaining their original order. After the traversal, fill all remaining positions from slow to the end with 0.
+
+__Time:O(N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    void moveZeroes(vector<int>& nums) {
+        
+        int slow = 0;
+        int fast = 0;
+
+        while(fast < nums.size())
+        {
+            if(nums[fast] != 0)
+                nums[slow++] = nums[fast];
+
+            fast++;
+        }
+
+        while(slow < nums.size())
+            nums[slow++] = 0;
+    }
+};
+```
+
+---
+
+## [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/)
+
+__Bruteforce__ Create a temporary vector to store unique elements. Traverse the sorted array and add an element only if the temporary vector is empty or the current element is different from its last element. Since the array is sorted, duplicates appear next to each other, so checking temp.back() is enough. Finally, copy the unique elements back into the original array and return the size of the temporary vector.
+
+__Time:O(N) & Space:O(N)__
+
+```cpp
+class Solution {
+public:
+    int removeDuplicates(vector<int>& nums) {
+
+        vector<int> temp;
+
+        for(int num : nums)
+        {
+            if(temp.empty() || num != temp.back())
+                temp.push_back(num);
+        }
+
+        for(int i = 0; i < temp.size(); i++)
+            nums[i] = temp[i];
+
+        return temp.size();
+    }
+};
+```
+
+__Optimal [Two Pointers]__ **Same Direction** Initialize slow at index 0 to track the position of the last unique element and fast at index 1 to check the remaining elements. Since the array is sorted, duplicates will be next to each other. Whenever nums[fast] is different from nums[slow], increment slow and place the new unique element at that position. Continue until fast reaches the end, then return slow + 1 as the number of unique elements. 
+
+__Time:O(N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    int removeDuplicates(vector<int>& nums) {
+        
+        int slow = 0;
+        int fast = 1;
+
+        while(fast < nums.size())
+        {
+            if(nums[fast] != nums[slow])
+                nums[++slow] = nums[fast];
+
+            fast++;
+        }
+
+        return slow+1;
+    }
+};
+```
 
 ---
 
 ## []()
 
+---
 
+## []()
+
+---
+
+## []()
 
 ---
 
