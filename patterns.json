@@ -88,6 +88,14 @@
         "title": "Missing Number"
       }
     ],
+    "Boyer-Moore Voting Algorithm": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "intersection-of-two-sorted-arrays",
+        "title": "Intersection of Two Sorted Arrays"
+      }
+    ],
     "Binary Search": [
       {
         "topic": "Arrays",
@@ -231,7 +239,8 @@
       "id": "intersection-of-two-sorted-arrays",
       "title": "Intersection of Two Sorted Arrays",
       "patterns": [
-        "Two Pointers"
+        "Two Pointers",
+        "Boyer-Moore Voting Algorithm"
       ]
     },
     {

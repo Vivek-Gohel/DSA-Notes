@@ -639,6 +639,17 @@ class Solution {
 
 ---
 
+__Better__ First, use an unordered map to count how many times each element appears in the array. Then, traverse the map and maintain maxFreq to track the highest frequency found so far. Whenever an element has a frequency greater than maxFreq, update maxFreq and store that element in ans. Finally, return ans, which is the element appearing most frequently.
+
+__Time:O(N) & Space:O(N)__
+
+__Optimal [Boyer-Moore Voting Algorithm]__ 
+
+__Time:O(N) & Space:O(1)__
+
+
+---
+
 ## [Lower Bound](https://takeuforward.org/practice/dsa/lower-bound-)
 
 __Bruteforce__ Start from index 0 and check each element one by one. If the current element is greater than or equal to X, return that index immediately because it is the first valid lower bound position. If no such element is found after scanning the whole array, return the length of the array.
