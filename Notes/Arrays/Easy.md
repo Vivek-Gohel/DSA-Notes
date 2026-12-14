@@ -240,7 +240,7 @@ public:
 };
 ```
 
-__Optimal [Array Reversal]__ **IN-PLACE ROTATION** First, calculate k % n to handle cases where k is greater than the array size. Find the split position using n - k. Reverse the first n-k elements, then reverse the last k elements. Finally, reverse the entire array to get the right-rotated result without using an extra array.
+__Optimal [Array Reversal]__ **REVERSAL ALGORITHM – IN-PLACE ROTATION** First, calculate k % n to handle cases where k is greater than the array size. Find the split position using n - k. Reverse the first n-k elements, then reverse the last k elements. Finally, reverse the entire array to get the right-rotated result without using an extra array.
 
 __Time:O(N) & Space:O(1)__
 
