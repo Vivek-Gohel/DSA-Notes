@@ -14,6 +14,12 @@
         "title": "Second Highest Occurring Element in an Array"
       },
       {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "missing-number",
+        "title": "Missing Number"
+      },
+      {
         "topic": "Strings",
         "file": "Easy",
         "id": "isomorphic-strings",
@@ -56,10 +62,24 @@
         "title": "Remove Duplicates from Sorted Array"
       },
       {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "union-of-2-sorted-arrays",
+        "title": "Union of 2 Sorted Arrays"
+      },
+      {
         "topic": "Strings",
         "file": "Easy",
         "id": "valid-palindrome",
         "title": "Valid Palindrome"
+      }
+    ],
+    "Mathematical": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "missing-number",
+        "title": "Missing Number"
       }
     ],
     "Binary Search": [
@@ -176,6 +196,25 @@
       "file": "Easy",
       "id": "remove-duplicates-from-sorted-array",
       "title": "Remove Duplicates from Sorted Array",
+      "patterns": [
+        "Two Pointers"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "missing-number",
+      "title": "Missing Number",
+      "patterns": [
+        "Hashing",
+        "Mathematical"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "union-of-2-sorted-arrays",
+      "title": "Union of 2 Sorted Arrays",
       "patterns": [
         "Two Pointers"
       ]

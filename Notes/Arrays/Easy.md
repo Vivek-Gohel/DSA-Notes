@@ -348,11 +348,254 @@ public:
 
 ---
 
-## []()
+## [Missing Number](https://leetcode.com/problems/missing-number/description/)
+
+__Bruteforce__ Traverse every possible number from 0 to n using the outer loop. For each candidate number, use the inner loop to search for it in the array and set found to true if it exists. If the inner loop finishes without finding the candidate, return that number because it is the missing element. If no missing number is found, return -1.
+
+__Time:O(N^2) & Space:O(1)__
+
+```cpp
+int missingNumber(vector<int>& nums) {
+
+        int n = nums.size();
+        for (int candidate = 0; candidate <= n; candidate++) 
+        {
+            bool found = false;
+            for (int value : nums) 
+            {
+                if (value == candidate) 
+                {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) 
+                return candidate;
+        }
+        return -1;
+    }
+};
+```
+
+__Better__ **SORTING** First, sort the array in ascending order so that each number should match its corresponding index if no number is missing. Traverse the sorted array and compare each element with its index. If nums[i] != i, return i because that index represents the missing number. If all elements match their indices, return nums.size() because the missing number is the last value in the range.
+
+__Time:O(N log N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+        
+        sort(nums.begin(), nums.end());
+
+        for(int i=0; i < nums.size();i++)
+        {
+            if(nums[i] != i)
+                return i;
+        }
+        return nums.size();
+    }
+};
+```
+
+__Optimal [Hashing]__ **BOOLEAN ARRAY** Create a boolean array of size n + 1, initialized to false, where each index represents a number from 0 to n. Traverse the original array and mark present[value] as true for every number found. Then, traverse the boolean array and return the first index whose value is still false, because that index represents the missing number.
+
+__Time:O(N) & Space:O(N)__
+
+```cpp
+class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+        vector<bool> present(nums.size() + 1, false);
+ 
+        for (int value : nums) 
+            present[value] = true;
+        
+        for (int value = 0; value <= nums.size(); value++) 
+        {
+            if (!present[value]) 
+                return value;
+        }
+ 
+        return -1;
+    }
+};
+```
+
+__Optimal [Mathematical]__ **SUM FORMULA** First, calculate the expected sum of all numbers from 0 to n using the formula n * (n + 1) / 2. Then, traverse the array and calculate the sum of all present elements. Subtract the actual sum from the expected sum to get the missing number.
+
+__Time:O(N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+
+        long long n = nums.size();
+        long long expectedSum = n * (n + 1) / 2;
+        long long actualSum = 0;
+
+        for (int value : nums) 
+            actualSum += value;
+
+        return expectedSum - actualSum;
+    }
+};
+```
+
+__Optimal [Mathematical]__ **BIT MANIPULATION – XOR** Initialize missingNum with n because the numbers range from 0 to n. Traverse the array and XOR each array element and its corresponding index with missingNum. Since XOR of the same number cancels out (a ^ a = 0), all numbers that are present in both the array and the expected range cancel each other. The only value left is the missing number, which is returned.
+
+__Time:O(N) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+
+        int n = nums.size();
+        int missingNum = n;
+
+        for (int value = 0; value < n; value++) 
+        {
+            missingNum ^= nums[value];
+            missingNum ^= value;
+        }
+
+        return missingNum;
+    }
+};
+```
 
 ---
 
-## []()
+## [Union of 2 Sorted Arrays](https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1)
+
+__Bruteforce__ Create an answer vector to store unique elements. Traverse the first array and use find() to check whether each element already exists in the answer vector. If it does not exist, add it. Repeat the same process for the second array to include its unique elements. Finally, sort the answer vector in ascending order and return it.
+
+__Time:O((N+M)^2) & Space:O(N+M)__
+
+```cpp
+class Solution {
+  public:
+    vector<int> findUnion(vector<int> &a, vector<int> &b) {
+        
+        int left = 0;
+        int right = 0;
+        vector<int>ans;
+        
+        while(left < a.size())
+        {
+            if (find(ans.begin(), ans.end(), a[left]) == ans.end()) 
+                ans.emplace_back(a[left]);
+            
+            left++;
+        }
+
+
+        while(right < b.size())
+        {
+            if (find(ans.begin(), ans.end(), b[right]) == ans.end()) 
+                ans.emplace_back(b[right]);
+            
+            right++;
+        }
+              
+        sort(ans.begin(),ans.end());
+        
+        return ans;
+    }
+};
+```
+
+__Better__ **SET** Create a set to store unique elements from both arrays. Traverse the first array and insert all its elements into the set, then traverse the second array and insert its elements as well. Since a set automatically removes duplicates and stores elements in sorted order, traverse the set and copy its elements into the answer vector. Finally, return the answer vector.
+
+__Time:O((N+M) log(N+M)) & Space:O(N+M)__
+
+```cpp
+class Solution {
+  public:
+    vector<int> findUnion(vector<int> &a, vector<int> &b) {
+        
+        int left = 0;
+        int right = 0;
+        set<int>temp;
+        vector<int>ans;
+        
+        while(left < a.size())
+            temp.insert(a[left++]);
+        
+        while(right < b.size())
+            temp.insert(b[right++]);
+            
+        for(auto x:temp)
+            ans.emplace_back(x);
+
+        return ans;
+    }
+};
+```
+
+__Optimal [Two Pointers]__ **PARALLEL SCANNING** Use two pointers i and j to traverse both sorted arrays simultaneously. Compare the current elements and select the smaller one, or select either one and move both pointers forward if they are equal. Before adding an element to the answer, check whether the answer is empty or its last element is different from the current value to avoid duplicates. Once one array is exhausted, traverse the remaining elements of the other array using the same duplicate check. Finally, return the answer vector.
+
+__Time:O(N+M) & Space:O(N+M)__
+
+```cpp
+class Solution {
+  public:
+    vector<int> findUnion(vector<int> &a, vector<int> &b) {
+        
+        int i = 0;
+        int j = 0;
+        vector<int>ans;
+        
+        while(i < a.size() && j < b.size())
+        {
+            int currentValue = -1;
+            
+            if(a[i] < b[j])
+            {
+               currentValue = a[i];
+               i++;
+            }
+            
+            else if(b[j] < a[i])
+            {
+                currentValue = b[j];
+                j++;
+            }
+            
+            else
+            {
+                currentValue = a[i];
+                i++;
+                j++;
+            }
+            
+            if(ans.empty() || ans.back() != currentValue)
+                ans.emplace_back(currentValue);
+        }
+        
+        while(i < a.size())
+        {
+            if(ans.empty() || ans.back() != a[i])
+                ans.emplace_back(a[i]);   
+                
+            i++;
+        }
+
+        while(j < b.size())
+        {
+            if(ans.empty() || ans.back() != b[j])
+                ans.emplace_back(b[j]);    
+                
+            j++;
+        }
+        
+        return ans;
+    }
+};
+```
 
 ---
 
