@@ -35,15 +35,15 @@
   --brute-border: rgba(255, 184, 108, 0.36);
   --brute-pill-bg: rgba(255, 184, 108, 0.20);
 
-  --better: #7dd3fc;
-  --better-bg: rgba(125, 211, 252, 0.10);
-  --better-border: rgba(125, 211, 252, 0.36);
-  --better-pill-bg: rgba(125, 211, 252, 0.20);
+  --better: #50fa7b;
+  --better-bg: rgba(80, 250, 123, 0.10);
+  --better-border: rgba(80, 250, 123, 0.36);
+  --better-pill-bg: rgba(80, 250, 123, 0.20);
 
-  --optimal: #50fa7b;
-  --optimal-bg: rgba(80, 250, 123, 0.10);
-  --optimal-border: rgba(80, 250, 123, 0.36);
-  --optimal-pill-bg: rgba(80, 250, 123, 0.20);
+  --optimal: #7dd3fc;
+  --optimal-bg: rgba(125, 211, 252, 0.10);
+  --optimal-border: rgba(125, 211, 252, 0.36);
+  --optimal-pill-bg: rgba(125, 211, 252, 0.20);
 
   --mistakes: #ff5555;
   --mistakes-bg: rgba(255, 85, 85, 0.11);
@@ -129,15 +129,15 @@
   --brute-border: #fdba74;
   --brute-pill-bg: #ffedd5;
 
-  --better: #0284c7;
-  --better-bg: #f0f9ff;
-  --better-border: #7dd3fc;
-  --better-pill-bg: #e0f2fe;
+  --better: #15803d;
+  --better-bg: #effdf4;
+  --better-border: #86efac;
+  --better-pill-bg: #dcfce7;
 
-  --optimal: #15803d;
-  --optimal-bg: #effdf4;
-  --optimal-border: #86efac;
-  --optimal-pill-bg: #dcfce7;
+  --optimal: #0284c7;
+  --optimal-bg: #f0f9ff;
+  --optimal-border: #7dd3fc;
+  --optimal-pill-bg: #e0f2fe;
 
   --mistakes: #b91c1c;
   --mistakes-bg: #fef2f2;
