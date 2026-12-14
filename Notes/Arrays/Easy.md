@@ -536,7 +536,7 @@ class Solution {
 };
 ```
 
-__Optimal [Two Pointers]__ **PARALLEL SCANNING** Use two pointers i and j to traverse both sorted arrays simultaneously. Compare the current elements and select the smaller one, or select either one and move both pointers forward if they are equal. Before adding an element to the answer, check whether the answer is empty or its last element is different from the current value to avoid duplicates. Once one array is exhausted, traverse the remaining elements of the other array using the same duplicate check. Finally, return the answer vector.
+__Optimal [Two Pointers]__ **PARALLEL SCANNING** Since both arrays are already sorted, use two pointers i and j, starting at index 0 of each array. Compare a[i] and b[j]. Add the smaller element to the answer and move its pointer forward. If both elements are equal, add any element only once and move both pointers forward. Before adding any element, check ans.back() to avoid inserting duplicates. After one array finishes, add the remaining elements from the other array using the same duplicate check. Finally, return the answer vector.
 
 __Time:O(N+M) & Space:O(N+M)__
 
