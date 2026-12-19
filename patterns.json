@@ -38,6 +38,12 @@
         "file": "Easy",
         "id": "max-consecutive-ones",
         "title": "Max Consecutive Ones"
+      },
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "array-leaders",
+        "title": "Array Leaders"
       }
     ],
     "Array Reversal": [
@@ -72,6 +78,12 @@
         "file": "Easy",
         "id": "intersection-of-two-sorted-arrays",
         "title": "Intersection of Two Sorted Arrays"
+      },
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "rearrange-array-elements-by-sign",
+        "title": "Rearrange Array Elements by Sign"
       },
       {
         "topic": "Strings",
@@ -249,6 +261,24 @@
       "title": "Majority Element",
       "patterns": [
         "Boyer-Moore Voting Algorithm"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "array-leaders",
+      "title": "Array Leaders",
+      "patterns": [
+        "Array Traversal"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "rearrange-array-elements-by-sign",
+      "title": "Rearrange Array Elements by Sign",
+      "patterns": [
+        "Two Pointers"
       ]
     },
     {

@@ -35,10 +35,5 @@
     "Easy",
     "Medium"
   ],
-  "Tries": [],
-  "Z-CP": [
-    "Binary Exponentiation",
-    "Bit Manipulation",
-    "The XOR Trick"
-  ]
+  "Tries": []
 }

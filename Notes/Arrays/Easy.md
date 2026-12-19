@@ -676,6 +676,79 @@ public:
 
 ---
 
+## [Array Leaders](https://www.geeksforgeeks.org/problems/leaders-in-an-array-1587115620/1)
+
+__Optimal [Array Traversal]__ **RIGHT TO LEFT MAXIMUM** Traverse the array from right to left because the last element is always a leader. Maintain maxValue to store the maximum element seen so far from the right. If the current element is greater than or equal to maxValue, add it to the answer because no element on its right is greater than it. Update maxValue after checking each element. Since elements are collected in reverse order, reverse the answer before returning it.
+
+__Time:O(N) & Space:O(N)__
+
+```cpp
+class Solution {
+  public:
+    vector<int> leaders(vector<int>& arr) {
+       
+      vector<int>ans;
+      int maxValue = -1;
+      for(int i = arr.size()-1 ; i>=0 ; i--)
+      {
+          if(arr[i] >= maxValue)
+              ans.push_back(arr[i]);
+
+          maxValue = max(arr[i],maxValue);
+      }
+
+      reverse(ans.begin(),ans.end());
+
+      return ans;  
+    }
+};
+```
+
+## [Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/description/)
+
+__Bruteforce__ Create two separate vectors to store positive and negative elements. Traverse the original array and place each element into its respective vector based on whether it is positive or negative. Then, use a loop to take one positive element followed by one negative element and add them to the answer vector. Continue until all elements are placed in alternating order, then return the answer.
+
+__Time:O(N) & Space:O(N)__
+
+__Optimal [Two Pointers]__ Create an answer vector of the same size as the original array. Initialize positiveIndex to 0 and negativeIndex to 1 to keep positive elements at even indices and negative elements at odd indices. Traverse the original array and whenever a positive element is found, place it at positiveIndex and move that index forward by 2. For a negative element, place it at negativeIndex and move that index forward by 2. Finally, return the answer vector.
+
+__Time:O(N) & Space:O(N)__
+
+```cpp
+class Solution {
+public:
+    vector<int> rearrangeArray(vector<int>& nums) {
+        
+        int n = nums.size();
+        vector<int> ans(n);
+
+        int positiveIndex = 0;
+        int negativeIndex = 1;
+
+        for(int value : nums)
+        {
+            if(value > 0) {
+                ans[positiveIndex] = value;
+                positiveIndex += 2;
+            }
+            else {
+                ans[negativeIndex] = value;
+                negativeIndex += 2;
+            }
+        }
+
+        return ans;
+    }
+};
+```
+
+---
+
+## []()
+
+
+---
+
 ## [Lower Bound](https://takeuforward.org/practice/dsa/lower-bound-)
 
 __Bruteforce__ Start from index 0 and check each element one by one. If the current element is greater than or equal to X, return that index immediately because it is the first valid lower bound position. If no such element is found after scanning the whole array, return the length of the array.
