@@ -122,7 +122,7 @@
         "title": "Subarray Sum Equals K"
       }
     ],
-    "MATRIX": [
+    "MATRIX TRAVERSAL": [
       {
         "topic": "Arrays",
         "file": "Medium",
@@ -304,7 +304,7 @@
       "id": "spiral-matrix",
       "title": "Spiral Matrix",
       "patterns": [
-        "MATRIX"
+        "MATRIX TRAVERSAL"
       ]
     },
     {
