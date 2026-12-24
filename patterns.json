@@ -108,6 +108,14 @@
         "title": "Majority Element"
       }
     ],
+    "Dynamic Programming": [
+      {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "pascals-triangle",
+        "title": "Pascal's Triangle"
+      }
+    ],
     "Binary Search": [
       {
         "topic": "Arrays",
@@ -287,6 +295,15 @@
       "title": "Rearrange Array Elements by Sign",
       "patterns": [
         "Two Pointers"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "pascals-triangle",
+      "title": "Pascal's Triangle",
+      "patterns": [
+        "Dynamic Programming"
       ]
     },
     {

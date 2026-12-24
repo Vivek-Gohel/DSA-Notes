@@ -744,8 +744,41 @@ public:
 
 ---
 
-## []()
+## [Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/)
 
+__Optimal [Dynamic Programming]__ Start by adding the first row `{1}` and second row `{1, 1}` if needed. For every next row, add `1` at the beginning and end. Calculate each middle element by adding the two elements directly above it from the previous row using `ans[i-1][j] + ans[i-1][j-1]`. Push the completed row into `ans`.
+
+__Time:O(N²) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    vector<vector<int>> generate(int numRows) {
+
+        vector<vector<int>> ans;
+
+        if(numRows >= 1)
+            ans.push_back({1});
+
+        if(numRows >= 2)
+            ans.push_back({1, 1});
+
+        for(int i = 2 ; i < numRows ; i++)
+        {
+            vector<int>temp;
+            temp.push_back(1);
+            for(int j = 1; j < i; j++)
+            {
+                int value = ans[i-1][j] + ans[i-1][j-1];
+                temp.push_back(value);
+            }
+            temp.push_back(1);
+            ans.push_back(temp);
+        }
+        return ans;
+    }
+};
+```
 
 ---
 
