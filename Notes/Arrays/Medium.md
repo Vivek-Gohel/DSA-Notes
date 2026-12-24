@@ -1,4 +1,55 @@
+## [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/description/)
 
+__Optimal [MATRIX TRAVERSAL – SPIRAL ORDER]__ Initialize four boundaries: top, bottom, left, and right to track the remaining part of the matrix. First, traverse the top row from left to right and move top down. Then, traverse the right column from top to bottom and move right left. Next, if rows are still remaining, traverse the bottom row from right to left and move bottom up. Finally, if columns are still remaining, traverse the left column from bottom to top and move left right. Repeat these four directions while the boundaries are valid until the entire matrix is visited, then return the answer.
+
+```cpp
+class Solution {
+public:
+    vector<int> spiralOrder(vector<vector<int>>& matrix) {
+
+        int rows = matrix.size();
+        int cols = matrix[0].size();
+        int top = 0, bottom = rows - 1;
+        int left = 0, right = cols - 1;
+        vector<int> ans;
+
+        while (left <= right && top <= bottom)
+        {
+            // Traverse top row
+            for (int i = left; i <= right; i++)
+                ans.push_back(matrix[top][i]);
+
+            top++;
+
+            // Traverse right column
+            for (int i = top; i <= bottom; i++)
+                ans.push_back(matrix[i][right]);
+
+            right--;
+
+            // Traverse bottom row if present
+            if (top <= bottom)
+            {
+                for (int i = right; i >= left; i--)
+                    ans.push_back(matrix[bottom][i]);
+
+                bottom--;
+            }
+
+            // Traverse left column if present
+            if (left <= right)
+            {
+                for (int i = bottom; i >= top; i--)
+                    ans.push_back(matrix[i][left]);
+
+                left++;
+            }
+        }
+
+        return ans;
+    }
+};
+```
 
 ---
 

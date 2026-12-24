@@ -122,6 +122,14 @@
         "title": "Subarray Sum Equals K"
       }
     ],
+    "MATRIX TRAVERSAL – SPIRAL ORDER": [
+      {
+        "topic": "Arrays",
+        "file": "Medium",
+        "id": "spiral-matrix",
+        "title": "Spiral Matrix"
+      }
+    ],
     "Prefix Sum + Hashing": [
       {
         "topic": "Arrays",
@@ -288,6 +296,15 @@
       "title": "Lower Bound",
       "patterns": [
         "Binary Search"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Medium",
+      "id": "spiral-matrix",
+      "title": "Spiral Matrix",
+      "patterns": [
+        "MATRIX TRAVERSAL – SPIRAL ORDER"
       ]
     },
     {
