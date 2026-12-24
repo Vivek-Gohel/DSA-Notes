@@ -473,7 +473,7 @@ public:
 
 __Bruteforce__ Create an answer vector to store unique elements. Traverse the first array and use find() to check whether each element already exists in the answer vector. If it does not exist, add it. Repeat the same process for the second array to include its unique elements. Finally, sort the answer vector in ascending order and return it.
 
-__Time:O((N+M)^2) & Space:O(N+M)__
+__Time:O((N+M)^2) & Space:O(1)__
 
 ```cpp
 class Solution {
@@ -538,7 +538,7 @@ class Solution {
 
 __Optimal [Two Pointers]__ **PARALLEL SCANNING** Since both arrays are already sorted, use two pointers i and j, starting at index 0 of each array. Compare a[i] and b[j]. Add the smaller element to the answer and move its pointer forward. If both elements are equal, add any element only once and move both pointers forward. Before adding any element, check ans.back() to avoid inserting duplicates. After one array finishes, add the remaining elements from the other array using the same duplicate check. Finally, return the answer vector.
 
-__Time:O(N+M) & Space:O(N+M)__
+__Time:O(N+M) & Space:O(1)__
 
 ```cpp
 class Solution {
@@ -603,7 +603,7 @@ class Solution {
 
 __Optimal [Two Pointers]__ **PARALLEL SCANNING** Since both arrays are sorted, use two pointers i and j, starting at index 0 of each array. Compare a[i] and b[j]. If a[i] is smaller, move i forward because that element cannot match the current element in b. If b[j] is smaller, move j forward for the same reason. If both elements are equal, add the element to the answer only if it is not already present, then move both pointers forward. Continue until either array finishes and return the answer.
 
-__Time:O(N+M) & Space:O(K)__
+__Time:O(N+M) & Space:O(1)__
 
 ```cpp
 class Solution {
@@ -680,7 +680,7 @@ public:
 
 __Optimal [Array Traversal]__ **RIGHT TO LEFT MAXIMUM** Traverse the array from right to left because the last element is always a leader. Maintain maxValue to store the maximum element seen so far from the right. If the current element is greater than or equal to maxValue, add it to the answer because no element on its right is greater than it. Update maxValue after checking each element. Since elements are collected in reverse order, reverse the answer before returning it.
 
-__Time:O(N) & Space:O(N)__
+__Time:O(N) & Space:O(1)__
 
 ```cpp
 class Solution {
@@ -712,7 +712,7 @@ __Time:O(N) & Space:O(N)__
 
 __Optimal [Two Pointers]__ Create an answer vector of the same size as the original array. Initialize positiveIndex to 0 and negativeIndex to 1 to keep positive elements at even indices and negative elements at odd indices. Traverse the original array and whenever a positive element is found, place it at positiveIndex and move that index forward by 2. For a negative element, place it at negativeIndex and move that index forward by 2. Finally, return the answer vector.
 
-__Time:O(N) & Space:O(N)__
+__Time:O(N) & Space:O(1)__
 
 ```cpp
 class Solution {
