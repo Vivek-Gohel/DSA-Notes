@@ -2,6 +2,8 @@
 
 __Optimal [Matrix Traversal]__ **SPIRAL ORDER** Initialize four boundaries: top, bottom, left, and right to track the remaining part of the matrix. First, traverse the top row from left to right and move top down. Then, traverse the right column from top to bottom and move right left. Next, if rows are still remaining, traverse the bottom row from right to left and move bottom up. Finally, if columns are still remaining, traverse the left column from bottom to top and move left right. Repeat these four directions while the boundaries are valid until the entire matrix is visited, then return the answer.
 
+__Time:O(NxM) & Space:O(1)__
+
 ```cpp
 class Solution {
 public:
