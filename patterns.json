@@ -86,6 +86,12 @@
         "title": "Rearrange Array Elements by Sign"
       },
       {
+        "topic": "Arrays",
+        "file": "Easy",
+        "id": "two-sum",
+        "title": "Two Sum"
+      },
+      {
         "topic": "Strings",
         "file": "Easy",
         "id": "valid-palindrome",
@@ -324,6 +330,15 @@
       "id": "pascals-triangle-ii",
       "title": "Pascal's Triangle II",
       "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
+      "id": "two-sum",
+      "title": "Two Sum",
+      "patterns": [
+        "Two Pointers"
+      ]
     },
     {
       "topic": "Arrays",
