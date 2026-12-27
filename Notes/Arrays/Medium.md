@@ -1,6 +1,6 @@
 ## [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/description/)
 
-__Optimal [Matrix Traversal]__ **SPIRAL ORDER** Initialize four boundaries: top, bottom, left, and right to track the remaining part of the matrix. First, traverse the top row from left to right and move top down. Then, traverse the right column from top to bottom and move right left. Next, if rows are still remaining, traverse the bottom row from right to left and move bottom up. Finally, if columns are still remaining, traverse the left column from bottom to top and move left right. Repeat these four directions while the boundaries are valid until the entire matrix is visited, then return the answer.
+__Optimal [Matrix]__ **SPIRAL ORDER** Initialize four boundaries: top, bottom, left, and right to track the remaining part of the matrix. First, traverse the top row from left to right and move top down. Then, traverse the right column from top to bottom and move right left. Next, if rows are still remaining, traverse the bottom row from right to left and move bottom up. Finally, if columns are still remaining, traverse the left column from bottom to top and move left right. Repeat these four directions while the boundaries are valid until the entire matrix is visited, then return the answer.
 
 __Time:O(N*M) & Space:O(1)__
 
@@ -61,7 +61,7 @@ __Bruteforce__ Create a new 2D vector `ans` with the same dimensions as the orig
 
 __Time:O(N²) & Space:O(N²)__
 
-__Optimal [Matrix Traversal]__ **TRANSPOSE + REVERSE** First, transpose the matrix by swapping `matrix[i][j]` with `matrix[j][i]` for all elements excluding the diagonal. This converts rows into columns. Then, reverse every row to get the 90-degree clockwise rotation. Since all changes are made directly in the original matrix, no extra matrix is required.
+__Optimal [Matrix]__ **TRANSPOSE + REVERSE** First, transpose the matrix by swapping `matrix[i][j]` with `matrix[j][i]` for all elements excluding the diagonal. This converts rows into columns. Then, reverse every row to get the 90-degree clockwise rotation. Since all changes are made directly in the original matrix, no extra matrix is required.
 
 __Time:O(N²) & Space:O(1)__
 
@@ -166,6 +166,59 @@ public:
 };
 ```
 
+__Optimal [Matrix]__ **HASHING - FIRST ROW AND FIRST COLUMN** Instead of using separate row and column arrays, use the first row and first column of the original matrix to store the marking information. Whenever a zero is found at position i, j, mark the first cell of that row as zero using matrix[i][0], and mark the first cell of that column as zero using matrix[0][j]. Since the first cell matrix[0][0] is shared by both the first row and first column, use a separate variable col0 to track whether the first column needs to become zero. After marking all zeros, traverse only the remaining cells starting from index 1. If either the first cell of that row or the first cell of that column is zero, make the current cell zero. Finally, handle the first row using matrix[0][0] and the first column using col0. This order is important because the marker values must be used before the first row and column are modified.
+
+__Time:O(N*M) = O(N²) & Space:O(1) = O(1)__
+
+```cpp
+class Solution {
+public:
+    void setZeroes(vector<vector<int>>& matrix) {
+
+        int n = matrix.size();
+        int m = matrix[0].size();
+        // vector<int> rowHash(n, 0); matrix[..][0]
+        // vector<int> colHash(m, 0); matrix[0][..]
+        int col0 = 1;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (matrix[i][j] == 0) {
+
+                    // vector<int> rowHash(n, 0); matrix[..][0]
+                    matrix[i][0] = 0;
+
+                    // vector<int> colHash(m, 0); matrix[0][..]
+                    if (j == 0)
+                        col0 = 0;
+
+                    else
+                        matrix[0][j] = 0;
+                }
+            }
+        }
+
+        // excluding 1st row and col for now
+        for (int i = 1; i < n; i++) {
+            for (int j = 1; j < m; j++) {
+                if (matrix[i][0] == 0 || matrix[0][j] == 0) {
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+
+        // 1st row
+        if (matrix[0][0] == 0)
+            for (int j = 0; j < m; j++)
+                matrix[0][j] = 0;
+
+        // 1st col
+        if (col0 == 0)
+            for (int i = 0; i < n; i++)
+                matrix[i][0] = 0;
+    }
+};
+```
 
 ---
 
