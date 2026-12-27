@@ -122,6 +122,12 @@
         "file": "Easy",
         "id": "lower-bound",
         "title": "Lower Bound"
+      },
+      {
+        "topic": "Arrays",
+        "file": "Medium",
+        "id": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K"
       }
     ],
     "Matrix Traversal": [
@@ -136,6 +142,14 @@
         "file": "Medium",
         "id": "rotate-image",
         "title": "Rotate Image"
+      }
+    ],
+    "Prefix Sum + Hashing": [
+      {
+        "topic": "Arrays",
+        "file": "Medium",
+        "id": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K"
       }
     ],
     "Frequency Count": [
@@ -338,6 +352,16 @@
       "id": "set-matrix-zeroes",
       "title": "Set Matrix Zeroes",
       "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Medium",
+      "id": "subarray-sum-equals-k",
+      "title": "Subarray Sum Equals K",
+      "patterns": [
+        "Prefix Sum + Hashing",
+        "Binary Search"
+      ]
     },
     {
       "topic": "Binary Trees",

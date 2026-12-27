@@ -91,7 +91,7 @@ public:
 
 ## [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
 
-__Bruteforce__ Create a copy of the original matrix using `ans` so that newly changed zeroes do not affect the traversal. Traverse the original matrix and whenever a zero is found at `matrix[i][j]`, mark the entire corresponding row and column as zero in `ans`. After checking the entire original matrix, traverse `ans` and update the original matrix wherever `ans[i][j]` is zero. Finally, the original matrix contains all required zeroes.
+__Bruteforce__ Create a copy of the original matrix using `ans` so that newly changed zeroes do not affect the traversal. Traverse the original matrix and whenever a zero is found, mark the entire corresponding row and column as zero in `ans`. After checking the entire original matrix, traverse `ans` and update the original matrix wherever `ans[i][j]` is zero. Finally, the original matrix contains all required zeroes.
 
 __Time:O(N*M*(N+M)) = O(N³) & Space:O(N*M) = O(N²)__ 
 
@@ -127,6 +127,45 @@ public:
         }
     }
 };
+```
+
+__Better__ **HASHING - ROW AND COLUMN** Create two separate arrays, rowHash and colHash, to keep track of which rows and columns need to be changed to zero. Initially, fill both arrays with 0, where 0 means no zero has been found in that row or column. First, traverse the entire original matrix and whenever a zero is found at position i, j, mark rowHash[i] and colHash[j] as 1 to indicate that the corresponding row and column must become zero. After this traversal, go through the matrix again. If rowHash[i] or colHash[j] is 1, set the current matrix element to zero. This ensures that all required rows and columns are updated without affecting the first traversal.
+
+__Time:O(N*M) & Space:O(N+M)__
+
+__Dry Run__
+![](images/setMatrixZeroBetter.png)
+
+```cpp
+class Solution {
+public:
+    void setZeroes(vector<vector<int>>& matrix) {
+
+        int n = matrix.size();
+        int m = matrix[0].size();
+        vector<int> rowHash(n, 0);
+        vector<int> colHash(m, 0);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (matrix[i][j] == 0) {
+                    rowHash[i] = 1;
+                    colHash[j] = 1;
+                }
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (rowHash[i] == 1 || colHash[j] == 1) {
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+    }
+};
+```
+
 
 ---
 
