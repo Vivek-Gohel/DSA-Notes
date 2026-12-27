@@ -2,8 +2,7 @@
  * markdown.js
  * ---------------------------------------------------
  * Fetches Notes/<Topic>/<File>.md and renders it via DSAParser.
- * Fixes image paths offscreen before inserting into the page
- * so the browser doesn't fire a 404 request at the root URL.
+ * Resolves dry-run images inside Notes/<Topic>/images/.
  * ---------------------------------------------------
  */
 
@@ -41,16 +40,20 @@ const MarkdownLoader = (() => {
     );
     const noteBody = doc.body.firstElementChild;
 
-    // Rewrite dry-run image paths BEFORE adding to the page
+    // Resolve dry-run image paths against Notes/<Topic>/images/
     noteBody.querySelectorAll("img").forEach((img) => {
       const rawSrc = img.getAttribute("src") || "";
       if (rawSrc && !/^(https?:|data:|\/|Notes\/)/i.test(rawSrc)) {
-        if (/^(?:\.\.\/)*images\//i.test(rawSrc)) {
-          img.setAttribute("src", rawSrc.replace(/^(?:\.\.\/)+/, ""));
-        } else {
-          img.setAttribute(
-            "src",
-            `Notes/${encodeURIComponent(topic)}/${rawSrc.replace(/^\.\//, "")}`
+        const clean = rawSrc.replace(/^(?:\.\.?\/)+/, "");
+        const hasImagesDir = /^images\//i.test(clean);
+        const target = hasImagesDir ? clean : `images/${clean}`;
+        img.setAttribute("src", `Notes/${encodeURIComponent(topic)}/${target}`);
+
+        if (!hasImagesDir) {
+          img.addEventListener(
+            "error",
+            () => img.setAttribute("src", `Notes/${encodeURIComponent(topic)}/${clean}`),
+            { once: true }
           );
         }
       }
