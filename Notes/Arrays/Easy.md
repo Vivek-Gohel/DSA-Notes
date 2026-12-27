@@ -795,11 +795,30 @@ __Time:O(N²) & Space:O(N²)__
 
 ## [Two Sum](https://leetcode.com/problems/two-sum/)
 
-__Better [Two Pointers]__ **SORTING + TWO POINTERS**
+__Bruteforce__ **NESTED LOOPS** Use two nested loops to check every possible pair of elements. The outer loop selects the first element using index i, and the inner loop starts from i + 1 so that it only checks elements after the first element, avoiding the same element being used twice and preventing duplicate pairs. If the sum of the two selected elements equals the target, immediately return their indices as the answer. If no pair is found after checking all possible combinations, return {-1, -1}.
 
-First, create a separate vector of pairs where each pair stores an element's value and its original index. This is necessary because sorting the elements changes their positions, but the answer must contain the original indices. Sort this vector based on element values, then initialize two pointers: left at the beginning and right at the end. Calculate the sum of the values at both pointers. If the sum equals the target, return their original indices stored in the pairs. If the sum is smaller than the target, move left forward to get a larger value. If the sum is greater than the target, move right backward to get a smaller value. Continue until a valid pair is found or both pointers meet. If no pair exists, return an empty vector.
+__Time:O(N²) & Space:O(1)__
 
-__Time:O(N) + O(N*logN) + O(N) = O(N*logN) & Space:O(N) = O(N)__
+```cpp
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+
+        for (int i = 0; i < nums.size() - 1; i++) {
+            for (int j = i + 1; j < nums.size(); j++) {
+                if (nums[i] + nums[j] == target)
+                    return {i, j};
+            }
+        }
+
+        return {-1, -1};
+    }
+};
+```
+
+__Better [Two Pointers]__ **SORTING + TWO POINTERS** First, create a separate vector of pairs where each pair stores an element's value and its original index. This is necessary because sorting the elements changes their positions, but the answer must contain the original indices. Sort this vector based on element values, then initialize two pointers: left at the beginning and right at the end. Calculate the sum of the values at both pointers. If the sum equals the target, return their original indices stored in the pairs. If the sum is smaller than the target, move left forward to get a larger value. If the sum is greater than the target, move right backward to get a smaller value. Continue until a valid pair is found or both pointers meet. If no pair exists, return an empty vector.
+
+__Time:O(N) + O(N*logN) + O(N) = O(N*logN) & Space:O(N)__
 
 ```cpp
 class Solution {
