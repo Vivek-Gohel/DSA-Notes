@@ -89,6 +89,47 @@ public:
 
 ---
 
+## [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/)
+
+__Bruteforce__ Create a copy of the original matrix using `ans` so that newly changed zeroes do not affect the traversal. Traverse the original matrix and whenever a zero is found at `matrix[i][j]`, mark the entire corresponding row and column as zero in `ans`. After checking the entire original matrix, traverse `ans` and update the original matrix wherever `ans[i][j]` is zero. Finally, the original matrix contains all required zeroes.
+
+__Time:O(N*M*(N+M)) & Space:O(N*M)__ OR __Time:O(N³) & Space:O(N²)__
+
+```cpp
+class Solution {
+public:
+    void setZeroes(vector<vector<int>>& matrix) {
+
+        int n = matrix.size();
+        int m = matrix[0].size();
+
+        vector<vector<int>> ans = matrix;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (matrix[i][j] == 0) {
+                    for (int col = 0; col < m; col++) {
+                        ans[i][col] = 0;
+                    }
+                    for (int row = 0; row < n; row++) {
+                        ans[row][j] = 0;
+                    }
+                }
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (ans[i][j] == 0) {
+                    matrix[i][j] = 0;
+                }
+            }
+        }
+    }
+};
+
+---
+
 ## [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
 
 __Bruteforce__ **Nested Loops:** Fix every start index `i` and expand end index `j`, summing `nums[i..j]` and counting subarrays where sum equals `k`.
