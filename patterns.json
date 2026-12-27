@@ -136,6 +136,12 @@
         "file": "Medium",
         "id": "spiral-matrix",
         "title": "Spiral Matrix"
+      },
+      {
+        "topic": "Arrays",
+        "file": "Medium",
+        "id": "rotate-image",
+        "title": "Rotate Image"
       }
     ],
     "Prefix Sum + Hashing": [
@@ -309,6 +315,13 @@
     {
       "topic": "Arrays",
       "file": "Easy",
+      "id": "pascals-triangle-ii",
+      "title": "Pascal's Triangle II",
+      "patterns": []
+    },
+    {
+      "topic": "Arrays",
+      "file": "Easy",
       "id": "lower-bound",
       "title": "Lower Bound",
       "patterns": [
@@ -320,6 +333,15 @@
       "file": "Medium",
       "id": "spiral-matrix",
       "title": "Spiral Matrix",
+      "patterns": [
+        "Matrix Traversal"
+      ]
+    },
+    {
+      "topic": "Arrays",
+      "file": "Medium",
+      "id": "rotate-image",
+      "title": "Rotate Image",
       "patterns": [
         "Matrix Traversal"
       ]

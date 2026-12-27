@@ -55,6 +55,40 @@ public:
 
 ---
 
+## [Rotate Image](https://leetcode.com/problems/rotate-image/)
+
+__Bruteforce__ Create a new 2D vector `ans` with the same dimensions as the original matrix. Traverse the original matrix using two nested loops. For every element `matrix[i][j]`, place it at `ans[j][n - 1 - i]` because a clockwise rotation moves the row index to the column position and reverses the column position. Finally, assign `ans` back to `matrix`.
+
+__Time:O(N²) & Space:O(N²)__
+
+__Optimal [Matrix Traversal]__ **TRANSPOSE + REVERSE** First, transpose the matrix by swapping `matrix[i][j]` with `matrix[j][i]` for all elements excluding the diagonal. This converts rows into columns. Then, reverse every row to get the 90-degree clockwise rotation. Since all changes are made directly in the original matrix, no extra matrix is required.
+
+__Time:O(N²) & Space:O(1)__
+
+```cpp
+class Solution {
+public:
+    void rotate(vector<vector<int>>& matrix) {
+
+        int n = matrix.size();
+
+        // transpose
+        for(int i=0; i<n; i++){
+            for(int j=i+1; j<n; j++){
+                swap(matrix[i][j],matrix[j][i]);
+            }
+        }
+
+        // reverse every row
+        for(int i=0; i<n; i++){
+            reverse(matrix[i].begin(),matrix[i].end());
+        }
+    }
+};
+```
+
+---
+
 ## [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
 
 __Bruteforce__ **Nested Loops:** Fix every start index `i` and expand end index `j`, summing `nums[i..j]` and counting subarrays where sum equals `k`.

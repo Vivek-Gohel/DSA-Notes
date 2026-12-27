@@ -725,8 +725,7 @@ public:
         int positiveIndex = 0;
         int negativeIndex = 1;
 
-        for(int value : nums)
-        {
+        for(int value : nums){
             if(value > 0) {
                 ans[positiveIndex] = value;
                 positiveIndex += 2;
@@ -778,6 +777,18 @@ public:
         return ans;
     }
 };
+```
+
+---
+
+## [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii/)
+
+__Bruteforce__ Generate the entire Pascal's Triangle up to rowIndex using a 2D vector. Start by adding the first row `{1}` and second row `{1, 1}` if needed. For every next row, add `1` at the beginning and end, and calculate the middle elements by adding the two elements directly above them from the previous row using `ans[i-1][j] + ans[i-1][j-1]`. Finally, return `ans[rowIndex]` because only the requested row is needed.
+
+__Time:O(N²) & Space:O(N²)__
+
+```cpp
+
 ```
 
 ---
