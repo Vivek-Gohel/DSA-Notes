@@ -1,12 +1,9 @@
 /**
  * markdown.js
  * ---------------------------------------------------
- * Responsible for fetching a single Markdown note file
- * from Notes/<Topic>/<File>.md and rendering it (via
- * DSAParser) into the #noteView container.
- *
- * Notes are loaded lazily — only when the user clicks one —
- * never all at startup.
+ * Fetches Notes/<Topic>/<File>.md and renders it via DSAParser.
+ * Fixes image paths offscreen before inserting into the page
+ * so the browser doesn't fire a 404 request at the root URL.
  * ---------------------------------------------------
  */
 
@@ -38,26 +35,29 @@ const MarkdownLoader = (() => {
 
     const { html, toc } = DSAParser.parse(raw);
 
-    noteView.innerHTML = `
-      <div class="note-breadcrumb">${escapeHtml(topic)} / <span class="crumb-current">${escapeHtml(file)}</span></div>
-      <div class="note-body">${html}</div>
-    `;
+    const doc = new DOMParser().parseFromString(
+      `<div class="note-body">${html}</div>`,
+      "text/html"
+    );
+    const noteBody = doc.body.firstElementChild;
 
-    // Resolve relative dry-run image paths against Notes/<Topic>/ and add captions
-    noteView.querySelectorAll(".note-body img").forEach((img) => {
+    // Rewrite dry-run image paths BEFORE adding to the page
+    noteBody.querySelectorAll("img").forEach((img) => {
       const rawSrc = img.getAttribute("src") || "";
       if (rawSrc && !/^(https?:|data:|\/|Notes\/)/i.test(rawSrc)) {
         if (/^(?:\.\.\/)*images\//i.test(rawSrc)) {
-          img.src = rawSrc.replace(/^(?:\.\.\/)+/, "");
+          img.setAttribute("src", rawSrc.replace(/^(?:\.\.\/)+/, ""));
         } else {
-          img.src = `Notes/${encodeURIComponent(topic)}/${rawSrc.replace(/^\.\//, "")}`;
+          img.setAttribute(
+            "src",
+            `Notes/${encodeURIComponent(topic)}/${rawSrc.replace(/^\.\//, "")}`
+          );
         }
       }
 
       img.classList.add("dryrun-img");
-      img.loading = "lazy";
 
-      const figure = document.createElement("figure");
+      const figure = doc.createElement("figure");
       figure.className = "dryrun-figure";
       const parentP = img.parentElement;
 
@@ -69,15 +69,16 @@ const MarkdownLoader = (() => {
       figure.appendChild(img);
 
       if (img.alt && img.alt.trim()) {
-        const cap = document.createElement("figcaption");
+        const cap = doc.createElement("figcaption");
         cap.className = "dryrun-caption";
         cap.textContent = img.alt.trim();
         figure.appendChild(cap);
       }
     });
 
-    // Highlight any remaining fenced code that marked.js rendered directly
-    // (defensive — DSAParser handles the documented format's code fences itself)
+    noteView.innerHTML = `<div class="note-breadcrumb">${escapeHtml(topic)} / <span class="crumb-current">${escapeHtml(file)}</span></div>`;
+    noteView.appendChild(noteBody);
+
     if (typeof hljs !== "undefined") {
       noteView.querySelectorAll("pre code:not(.hljs)").forEach((block) => {
         hljs.highlightElement(block);

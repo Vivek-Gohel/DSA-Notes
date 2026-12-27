@@ -170,6 +170,10 @@ __Optimal [Matrix]__ **HASHING - FIRST ROW AND FIRST COLUMN** Instead of using s
 
 __Time:O(N*M) = O(N²) & Space:O(1) = O(1)__
 
+
+__Dry Run__
+![](images/setMatrixZeroOptimal.png)
+
 ```cpp
 class Solution {
 public:
@@ -219,6 +223,10 @@ public:
     }
 };
 ```
+
+---
+
+
 
 ---
 
