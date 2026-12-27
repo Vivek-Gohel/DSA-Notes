@@ -184,3 +184,4 @@ int countValidStarts(const vector<int>& idxs, int beforeIdx) {
     // Number of indices strictly less than beforeIdx via binary search
     return int(lower_bound(idxs.begin(), idxs.end(), beforeIdx) - idxs.begin());
 }
+```
