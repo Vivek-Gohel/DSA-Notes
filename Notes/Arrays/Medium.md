@@ -93,7 +93,7 @@ public:
 
 __Bruteforce__ Create a copy of the original matrix using `ans` so that newly changed zeroes do not affect the traversal. Traverse the original matrix and whenever a zero is found at `matrix[i][j]`, mark the entire corresponding row and column as zero in `ans`. After checking the entire original matrix, traverse `ans` and update the original matrix wherever `ans[i][j]` is zero. Finally, the original matrix contains all required zeroes.
 
-__Time:O(N*M*(N+M)) & Space:O(N*M)__ OR __Time:O(N³) & Space:O(N²)__
+__Time:O(N*M*(N+M)) = O(N³) & Space:O(N*M) = O(N²)__ 
 
 ```cpp
 class Solution {
