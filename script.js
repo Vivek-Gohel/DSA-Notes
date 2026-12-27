@@ -57,11 +57,9 @@
     cardEl.querySelectorAll("img").forEach((img) => {
       const rawSrc = img.getAttribute("src") || "";
       if (rawSrc && !/^(https?:|data:|\/|Notes\/)/i.test(rawSrc)) {
-        if (/^(?:\.\.\/)*images\//i.test(rawSrc)) {
-          img.src = rawSrc.replace(/^(?:\.\.\/)+/, "");
-        } else {
-          img.src = `Notes/${encodeURIComponent(topic)}/${rawSrc.replace(/^\.\//, "")}`;
-        }
+        const clean = rawSrc.replace(/^(?:\.\.?\/)+/, "");
+        const target = /^images\//i.test(clean) ? clean : `images/${clean}`;
+        img.src = `Notes/${encodeURIComponent(topic)}/${target}`;
       }
       img.classList.add("dryrun-img");
       img.loading = "lazy";
